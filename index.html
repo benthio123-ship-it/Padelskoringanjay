@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Americano Padel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2f5f9;
+  --bg-elev: #ffffff;
+  --bg-soft: #e9eff6;
+  --ink: #0f2338;
+  --ink-2: #334a60;
+  --mute: #64798d;
+  --line: #dbe3ec;
+  --blue: #154273;
+  --blue-2: #1e5999;
+  --blue-soft: rgba(21, 66, 115, 0.08);
+  --ball: #cbe11e;
+  --ball-hover: #bed416;
+  --onball: #0f2338;
+  --win: #eef7d4;
+  --win-border: #b7d426;
+  --good: #159947;
+  --bad: #dc3545;
+  --shadow-sm: 0 2px 8px rgba(15, 35, 56, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 35, 56, 0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #08131f;
+    --bg-elev: #102133;
+    --bg-soft: #162c42;
+    --ink: #eef4fa;
+    --ink-2: #c5d4e3;
+    --mute: #8399ae;
+    --line: #213952;
+    --blue: #58a6ff;
+    --blue-2: #79b8ff;
+    --blue-soft: rgba(88, 166, 255, 0.12);
+    --ball: #d0e823;
+    --ball-hover: #dcf230;
+    --onball: #08131f;
+    --win: #1e2e14;
+    --win-border: #8ca819;
+    --good: #2ecc71;
+    --bad: #ff6b7a;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --nav-bg: rgba(16, 33, 51, 0.92);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08131f;
+  --bg-elev: #102133;
+  --bg-soft: #162c42;
+  --ink: #eef4fa;
+  --ink-2: #c5d4e3;
+  --mute: #8399ae;
+  --line: #213952;
+  --blue: #58a6ff;
+  --blue-2: #79b8ff;
+  --blue-soft: rgba(88, 166, 255, 0.12);
+  --ball: #d0e823;
+  --ball-hover: #dcf230;
+  --onball: #08131f;
+  --win: #1e2e14;
+  --win-border: #8ca819;
+  --good: #2ecc71;
+  --bad: #ff6b7a;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --nav-bg: rgba(16, 33, 51, 0.92);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 14px 14px calc(104px + env(safe-area-inset-bottom, 0px));
+}
+body.list-mode .wrap {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Top App Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.brand {
+  min-width: 0;
+  flex: 1;
+}
+.brand-title {
+  font: 800 1.35rem/1.15 "Barlow Condensed", sans-serif;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--mute);
+  font-weight: 600;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2px;
+}
+.badge.lime {
+  background: var(--ball);
+  color: var(--onball);
+}
+.badge.done {
+  background: rgba(21, 153, 71, 0.14);
+  color: var(--good);
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink);
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  flex: none;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.icon-btn:active { transform: scale(0.95); }
+.wzb {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--ball);
+  color: var(--onball);
+  font-weight: 800;
+  font-size: 0.86rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(203, 225, 30, 0.3);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.wzb:hover { background: var(--ball-hover); }
+.wzb:active { transform: scale(0.97); }
+
+/* Headings & Buttons */
+h2 {
+  font: 800 1.45rem/1.1 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 4px 0 12px;
+}
+h3 {
+  font: 700 1.15rem/1.2 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin: 18px 0 8px;
+  color: var(--ink-2);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  border-radius: 11px;
+  font: 700 0.86rem inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--blue); }
+.btn:active { transform: scale(0.98); }
+.btn.sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; }
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+:root[data-theme="dark"] .btn.primary { color: #08131f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn.primary { color: #08131f; }
+}
+.btn.lime {
+  background: var(--ball);
+  border-color: var(--ball);
+  color: var(--onball);
+}
+.btn.good {
+  background: rgba(21, 153, 71, 0.12);
+  border-color: rgba(21, 153, 71, 0.35);
+  color: var(--good);
+}
+.btn.danger {
+  color: var(--bad);
+  border-color: rgba(220, 53, 69, 0.3);
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.note, .hint { color: var(--mute); font-size: 0.84rem; margin: 8px 0 14px; line-height: 1.45; }
+
+/* Session List Home */
+.sess-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.sess-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sess-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.sess-card:hover { border-color: var(--blue); }
+.sess-card.active {
+  border-color: var(--win-border);
+  box-shadow: 0 0 0 1px var(--win-border), var(--shadow-sm);
+}
+.sess-card.is-done {
+  opacity: 0.92;
+}
+.sess-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sess-title {
+  font: 800 1.2rem/1.2 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.sess-date {
+  font-size: 0.75rem;
+  color: var(--mute);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.sess-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sess-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  font-weight: 600;
+  padding: 8px 10px;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.sess-stats b { color: var(--ink); }
+.sess-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sess-empty {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--bg-elev);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+/* Round Tabs & Controls */
+.round-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  flex: 1;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none;
+  min-width: 50px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  border-radius: 11px;
+  font: 700 0.95rem "Barlow Condensed", sans-serif;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+.tabs button.on {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(21, 66, 115, 0.25);
+}
+:root[data-theme="dark"] .tabs button.on { color: #08131f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tabs button.on { color: #08131f; }
+}
+.tabs button.done::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: 0 0 0 1.5px var(--bg-elev);
+}
+.round-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+/* Court Cards */
+.court {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.ch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.cn {
+  font: 700 0.95rem "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  padding: 2px 4px;
+  width: 170px;
+  max-width: 65%;
+  border-radius: 4px;
+}
+.cn:focus {
+  outline: none;
+  border-bottom-color: var(--blue);
+  background: var(--bg-elev);
+}
+.sb {
+  background: var(--ball);
+  color: var(--onball);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font: 800 0.92rem "Barlow Condensed", sans-serif;
+  letter-spacing: 0.5px;
+}
+.sb.pending {
+  background: var(--bg-elev);
+  color: var(--mute);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.cm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  position: relative;
+}
+.tc {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.tc.w {
+  background: var(--win);
+  border-color: var(--win-border);
+}
+.tc.r .tn { text-align: right; }
+.tn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tn select {
+  font: 700 0.92rem/1.3 inherit;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 2px 0;
+  width: 100%;
+  text-align: inherit;
+  text-align-last: inherit;
+  text-decoration: underline dotted var(--mute);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Score Controls */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+}
+.stepper button {
+  width: 34px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  font: 800 1.15rem/1 "Barlow Condensed", sans-serif;
+  cursor: pointer;
+}
+.stepper button:active { background: var(--ball); color: var(--onball); }
+.stepper span {
+  font: 800 1.2rem/1 "Barlow Condensed", sans-serif;
+  min-width: 28px;
+  text-align: center;
+  color: var(--ink);
+}
+.vc {
+  display: grid;
+  gap: 4px;
+}
+.vc button {
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: 700 0.95rem "Barlow Condensed", sans-serif;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+.vc button:hover { border-color: var(--blue); }
+.vc button.on {
+  background: var(--ball);
+  color: var(--onball);
+  border-color: var(--ball);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(203, 225, 30, 0.35);
+}
+
+/* Bye Card */
+.byes-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-elev);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+}
+.byes-card b { font-size: 0.84rem; color: var(--mute); }
+.byes-card select {
+  font: 600 0.86rem inherit;
+  color: var(--ink);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* Leaderboard (Per Match / Sesi) */
+.lb {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.lh, .lm {
+  display: grid;
+  grid-template-columns: 1fr 28px 66px 42px 34px 40px;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.lh {
+  padding: 10px 12px 10px 16px;
+  background: var(--bg-soft);
+  color: var(--mute);
+  font: 700 0.82rem "Barlow Condensed", sans-serif;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--line);
+}
+.lh span:not(:first-child), .c { text-align: center; }
+.lr {
+  padding: 10px 12px 9px;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid transparent;
+}
+.lr:last-of-type { border-bottom: 0; }
+.lr.r1 { background: rgba(245, 197, 24, 0.13); border-left-color: #f5c518; }
+.lr.r2 { background: rgba(141, 162, 181, 0.13); border-left-color: #8da2b5; }
+.lr.r3 { background: rgba(237, 137, 54, 0.12); border-left-color: #ed8936; }
+.nn { display: flex; gap: 9px; align-items: center; min-width: 0; }
+.rk {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--mute);
+  font: 800 0.82rem "Barlow Condensed", sans-serif;
+}
+.r1 .rk { background: #f5c518; color: #12283a; }
+.r2 .rk { background: #9fb0c0; color: #12283a; }
+.r3 .rk { background: #ed8936; color: #12283a; }
+.ln {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.gw { color: var(--good); font-weight: 700; }
+.gl { color: var(--bad); font-weight: 700; }
+.gt { color: var(--mute); }
+.c.pt {
+  color: var(--blue);
+  font: 800 1rem "Barlow Condensed", sans-serif;
+}
+.dots {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mute);
+  opacity: 0.5;
+}
+.dots i.w { background: var(--good); opacity: 1; }
+.dots i.l { background: var(--bad); opacity: 1; }
+.lg {
+  padding: 10px 14px;
+  color: var(--mute);
+  font-size: 0.78rem;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+/* Settings & Player Roster */
+.cfgd { margin-bottom: 12px; }
+.cfgd > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.cfgd > summary::-webkit-details-marker { display: none; }
+.cfgd > summary::after { content: "▾"; color: var(--mute); font-size: 1.1rem; }
+.cfgd[open] > summary::after { content: "▴"; }
+.cfgd[open] > summary { margin-bottom: 10px; }
+
+.cfg-panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.cfg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cfg-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mute);
+}
+.cfg-item input, .cfg-item select, .text-box {
+  font: 600 0.9rem inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  width: 100%;
+}
+.cfg-item input:focus, .cfg-item select:focus, .text-box:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.pl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 8px;
+}
+.pc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow-sm);
+}
+.pc.is-out { opacity: 0.65; border-style: dashed; }
+.pc-num {
+  color: var(--mute);
+  font: 700 0.85rem "Barlow Condensed", sans-serif;
+  min-width: 20px;
+  text-align: center;
+}
+.pc input.nm {
+  flex: 1 1 110px;
+  min-width: 0;
+  font: 700 0.92rem inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 4px 2px;
+}
+.pc input.nm:focus { outline: none; border-bottom-color: var(--blue); }
+.pc .sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mute);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.pc select.lk {
+  font: 600 0.78rem inherit;
+  color: var(--ink);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 3px 6px;
+}
+.mv-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink);
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.pc small {
+  color: var(--mute);
+  white-space: nowrap;
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.76rem;
+  background: var(--bg-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.pc small.off {
+  background: rgba(220, 53, 69, 0.12);
+  color: var(--bad);
+}
+.mx { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-column: 1 / -1; }
+@media (max-width: 600px) { .mx { grid-template-columns: 1fr; } }
+.mxc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mxh { font-weight: 800; font-size: 0.9rem; color: var(--blue); }
+
+/* Payment Checklist & Box */
+.pay-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pay-pill {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.pay-pill b { color: var(--blue); }
+.pay-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pay-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pay-card.paid {
+  background: var(--win);
+  border-color: var(--win-border);
+}
+.pay-card-info { min-width: 0; }
+.pay-card-name { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pay-card-sub { font-size: 0.78rem; color: var(--mute); margin-top: 2px; }
+.pay-tag {
+  flex: none;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+}
+.pay-card.paid .pay-tag {
+  background: var(--good);
+  color: #fff;
+}
+
+/* Modals (Result & Wizard) */
+#res, #wz {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  overflow: auto;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  display: none;
+}
+#res.on, #wz.on { display: block; }
+.rin { max-width: 660px; margin: 0 auto; }
+
+/* Podium */
+.pod {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: end;
+  margin: 14px 0 18px;
+  padding: 18px 10px 0;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #0b1f33 0%, #164473 100%);
+  box-shadow: var(--shadow-md);
+}
+.pcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.pcrown { font-size: 1.9rem; line-height: 1; margin-bottom: 4px; }
+.pn {
+  font-weight: 800;
+  color: #fff;
+  font-size: 0.98rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps { color: #c4d8ea; font-size: 0.76rem; margin-top: 2px; }
+.pz { color: #7dffb0; font-weight: 800; font-size: 0.85rem; margin-top: 2px; }
+.bar {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 12px 12px 0 0;
+  margin-top: 8px;
+  font: 800 3rem "Barlow Condensed", sans-serif;
+  color: rgba(15, 35, 56, 0.45);
+}
+.b1 { height: 124px; background: linear-gradient(180deg, #f7cc26, #b38909); }
+.b2 { height: 94px; background: linear-gradient(180deg, #cad6e2, #8291a1); }
+.b3 { height: 74px; background: linear-gradient(180deg, #f09343, #a15c1d); }
+
+.fpt { width: 100%; border-collapse: collapse; margin: 8px 0 14px; background: var(--bg-elev); border-radius: 12px; overflow: hidden; }
+.fpt th { text-align: left; font-weight: 800; padding: 11px 10px; background: var(--bg-soft); border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--mute); }
+.fpt td { padding: 11px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 600; }
+.fpt td:nth-child(2) { white-space: normal; font-weight: 700; }
+
+/* Wizard */
+.wo {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: inherit;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.wo.on { border-color: var(--win-border); background: var(--win); }
+.wo b { display: block; font-size: 1.02rem; margin-bottom: 2px; }
+.wo small { color: var(--mute); font-size: 0.84rem; }
+.wc {
+  min-width: 52px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: 700 0.95rem inherit;
+  cursor: pointer;
+  margin: 0 8px 8px 0;
+}
+.wc.on { background: var(--ball); color: var(--onball); border-color: var(--ball); }
+.wf { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+.wf label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 0.84rem; color: var(--mute); }
+.wf input, #wz textarea {
+  font: 600 0.95rem inherit;
+  color: var(--ink);
+  background: var(--bg-elev);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.wf input { width: 120px; }
+#wz textarea { width: 100%; min-height: 140px; margin-bottom: 10px; }
+
+/* Bottom Floating Navigation */
+.seg { display: none; }
+.seg.on { display: block; }
+#bn {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+#bn-inner {
+  display: flex;
+  width: 100%;
+  max-width: 780px;
+}
+#bn button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 4px 7px;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: transparent;
+  color: var(--mute);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+#bn button svg { width: 21px; height: 21px; stroke-width: 2; }
+#bn button.on {
+  color: var(--blue);
+  font-weight: 800;
+  border-top-color: var(--ball);
+}
+.nav-dot {
+  position: absolute;
+  top: 7px;
+  right: calc(50% - 16px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bad);
+}
+.sv-court { fill: var(--bg-soft); stroke: var(--blue); stroke-width: 2; }
+.sv-line { stroke: var(--blue); stroke-width: 1; opacity: 0.35; }
+.sv-net { stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sv-a { fill: var(--blue); }
+.sv-b { fill: var(--ball); }
+.sv-ta { fill: var(--bg); font: 800 12px "Plus Jakarta Sans", sans-serif; }
+.sv-tb { fill: var(--onball); font: 800 12px "Plus Jakarta Sans", sans-serif; }
+.sv-h { fill: var(--ink-2); font: 700 11px "Plus Jakarta Sans", sans-serif; }
+.sv-c { fill: var(--mute); font: 600 10.5px "Plus Jakarta Sans", sans-serif; }
+.ps-opt { display: block; width: 100%; text-align: left; background: var(--bg-elev); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0 0 12px; font: inherit; color: inherit; cursor: pointer; }
+.ps-opt.on { border-color: var(--win-border); background: var(--win); }
+.ps-opt b { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; margin-bottom: 4px; }
+.ps-opt small { display: block; color: var(--mute); font-size: 0.84rem; line-height: 1.45; }
+.ps-opt svg { display: block; width: 100%; height: auto; margin-top: 10px; }
+.ps-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: var(--mute); margin: 0 0 12px; }
+.ps-key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+#psm { position: fixed; inset: 0; z-index: 70; background: rgba(8, 19, 31, 0.55); display: none; align-items: flex-end; justify-content: center; }
+#psm.on { display: flex; }
+#psm .box { background: var(--bg); width: 100%; max-width: 660px; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 16px 16px max(20px, env(safe-area-inset-bottom)); }
+#psm .ps-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+#psm .ps-hd h2 { margin: 0; font-size: 1.1rem; }
+.rek-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0 0 14px; }
+.rek-card h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.rek-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rek-opt { text-align: left; background: var(--bg-soft); border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 10px; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.rek-opt b { font-size: 0.95rem; }
+.rek-opt span { font-size: 0.78rem; color: var(--mute); }
+.rek-opt.on { border-color: var(--win-border); background: var(--win); }
+#rek-other { display: none; gap: 8px; margin-top: 10px; }
+#rek-other input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.rek-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 0.86rem; }
+.rek-line span { word-break: break-word; }
+#rek-copy { white-space: nowrap; flex-shrink: 0; }
+html.ro .rek-opt, html.ro #rek-other input { pointer-events: none; }
+.warn-box { background: rgba(220, 53, 69, 0.1); border: 1px solid var(--bad); color: var(--ink); border-radius: var(--radius-sm); padding: 10px 12px; margin: 0 0 12px; font-size: 0.84rem; line-height: 1.45; }
+.warn-box b { color: var(--bad); }
+.warn-box .btn { margin-top: 8px; }
+.warn-box.bal-warn { background: rgba(217, 154, 28, 0.14); border-color: #d99a1c; }
+.warn-box.bal-warn b { color: #b57a08; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: min(92vw, 420px); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 600; box-shadow: var(--shadow-md); }
+.sync-row { display: none; justify-content: flex-end; margin: -6px 0 10px; }
+.sync-chip { display: none; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-2); border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: 0.74rem; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.sync-chip[data-s="ok"] { color: var(--good); }
+.sync-chip[data-s="offline"], .sync-chip[data-s="conflict"], .sync-chip[data-s="viewoff"] { border-color: var(--bad); color: var(--bad); }
+html.sync-boot .wrap { visibility: hidden; }
+html.sync-boot body::before { content: "Memuat…"; position: fixed; inset: 0; display: grid; place-items: center; color: var(--mute); font-weight: 700; z-index: 5; }
+html.ro #list-btn, html.ro #wzb, html.ro #bn button[data-s="p"], html.ro #shf, html.ro #rfinish { display: none !important; }
+html.ro #round .vc, html.ro #round .stepper, html.ro #round select, html.ro #round .cn, html.ro #pay-ui .pay-card { pointer-events: none; }
+#lock { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: none; place-items: center; padding: 24px; }
+#lock.on { display: grid; }
+#lock .lock-box { width: min(100%, 380px); text-align: center; }
+#lock .lock-ico { font-size: 2.4rem; }
+#lock input { width: 100%; box-sizing: border-box; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink); font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: 0.12em; margin: 8px 0; }
+#lock .lock-err { color: var(--bad); min-height: 1.3em; font-size: 0.88rem; margin-bottom: 8px; }
+#lock .btn { width: 100%; }
+#sym { position: fixed; inset: 0; z-index: 70; background: rgba(8, 19, 31, 0.55); display: none; align-items: flex-end; justify-content: center; }
+#sym.on { display: flex; }
+#sym .box { background: var(--bg); width: 100%; max-width: 660px; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 16px 16px max(20px, env(safe-area-inset-bottom)); }
+#sym .ps-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+#sym .ps-hd h2 { margin: 0; font-size: 1.1rem; }
+.sy-actions { display: grid; gap: 10px; margin-top: 8px; }
+</style>
+<script>
+var VIEW_CODE = (new URLSearchParams(location.search).get("v") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+var RO = !!VIEW_CODE;
+if (/^https?:$/.test(location.protocol)) document.documentElement.classList.add("sync-boot");
+if (RO) document.documentElement.classList.add("ro");
+(function () {
+  function show(msg) {
+    try {
+      var b = document.getElementById("js-err");
+      if (!b) {
+        b = document.createElement("div"); b.id = "js-err"; b.setAttribute("role", "alert");
+        b.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#b00020;color:#fff;padding:10px 12px;border-radius:10px;font:600 13px/1.4 -apple-system,system-ui,sans-serif;word-break:break-word";
+        (document.body || document.documentElement).appendChild(b);
+      }
+      b.textContent = "Terjadi error: " + msg + " (screenshot layar ini dan kirim ke pembuat aplikasi)";
+    } catch (e) {}
+  }
+  window.addEventListener("error", function (e) { if (e && e.message && e.message !== "Script error.") show(e.message + (e.lineno ? " [baris " + e.lineno + "]" : "")); });
+  window.addEventListener("unhandledrejection", function (e) { show(String((e && e.reason && e.reason.message) || (e && e.reason) || "janji ditolak")); });
+})();
+</script>
+</head>
+<body class="list-mode">
+<noscript><div style="padding:14px 16px;margin:12px;background:#fff3cd;color:#664d03;border:1px solid #ffda6a;border-radius:12px;font:600 15px/1.55 -apple-system,system-ui,sans-serif">⚠️ JavaScript tidak aktif, jadi tombol tidak akan berfungsi.<br><br>Kalau kamu membuka file ini dari WhatsApp atau aplikasi Files di iPhone, itulah penyebabnya: iOS hanya menampilkan pratinjau tanpa menjalankan aplikasi.<br><br><b>Cara memperbaiki:</b> buka aplikasinya lewat Safari dari link website (bukan dari file). Lalu ketuk Bagikan → Tambah ke Layar Utama.</div></noscript>
+<div class="wrap">
+  <header class="topbar">
+    <button class="icon-btn" id="list-btn" aria-label="Daftar sesi mabar" title="Daftar Sesi Mabar" style="display:none">☰</button>
+    <div class="brand">
+      <div class="brand-title" id="hdr-title">Americano Padel</div>
+      <div class="brand-meta" id="hdr-meta"></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" aria-label="Ganti tema terang/gelap" title="Ganti Tema">🌓</button>
+      <button id="wzb" class="wzb">+ Setup Baru</button>
+    </div>
+  </header>
+  <div class="sync-row" id="sync-row"><button type="button" class="sync-chip" id="sync-chip" aria-label="Status sinkronisasi"></button></div>
+  <div id="stor-warn" class="warn-box" role="alert" style="display:none"></div>
+  <div id="sy-warn" class="warn-box" role="alert" style="display:none"></div>
+
+  <!-- VIEW 0: HOME (DAFTAR SESI) -->
+  <section id="sg-list">
+    <div class="sess-head">
+      <div>
+        <h2 style="margin:0">Daftar Sesi Mabar</h2>
+        <div class="hint" style="margin:2px 0 0">Pilih sesi yang tersimpan untuk melihat klasemen/ronde, selesaikan sesi, atau buat sesi baru.</div>
+      </div>
+    </div>
+    <div class="row" style="margin:0 0 12px">
+      <button type="button" class="btn sm" id="exp-all">💾 Backup Semua Sesi</button>
+      <button type="button" class="btn sm" id="imp-all">📂 Restore Backup</button>
+    </div>
+    <div class="sess-list" id="sess-list"></div>
+  </section>
+
+  <!-- VIEW 1: DETAIL SESI -->
+  <div id="sess-app" style="display:none">
+    <!-- TAB 1: RONDE -->
+    <section class="seg on" id="sg-r">
+      <div class="round-nav">
+        <button class="icon-btn" id="prev-r" aria-label="Ronde sebelumnya">‹</button>
+        <div class="tabs" id="tabs"></div>
+        <button class="icon-btn" id="next-r" aria-label="Ronde berikutnya">›</button>
+      </div>
+      <div class="round-hdr" id="round-hdr"></div>
+      <div id="round"></div>
+    </section>
+
+    <!-- TAB 2: KLASEMEN / LEADERBOARD SESI -->
+    <section class="seg" id="sg-k">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0">Klasemen Sesi</h2>
+        <button class="btn lime" id="en">🏆 Akhiri Sesi &amp; Podium</button>
+      </div>
+      <div class="lb">
+        <div class="lh">
+          <span>
+            <select id="lbs" aria-label="Urutan klasemen" style="font:inherit;color:var(--ink);background:var(--bg-elev);border:1px solid var(--line);border-radius:7px;padding:3px 6px;cursor:pointer">
+              <option value="w">BY WIN</option>
+              <option value="p">BY POINT</option>
+            </select>
+          </span>
+          <span>G</span><span>W-L-T</span><span>DIFF</span><span>+M</span><span>P</span>
+        </div>
+        <div id="st"></div>
+        <div class="lg">
+          <b>W-L-T</b> = Menang-Kalah-Seri · <b>Diff</b> = selisih game · <b>+M</b> = poin kompensasi bye · <b>P</b> = total poin · <b>G</b> = main
+        </div>
+      </div>
+      <p class="note">Peringkat dapat diurutkan berdasarkan Win atau Point. Poin bye (+M, setengah dari total game per match) otomatis ditambahkan setelah semua court di ronde tersebut selesai diisi.</p>
+    </section>
+
+    <!-- TAB 3: PEMAIN & PENGATURAN -->
+    <section class="seg" id="sg-p">
+      <h2>Pemain &amp; Jadwal</h2>
+
+      <details class="cfgd">
+        <summary>⚙️ Pengaturan Sesi &amp; Biaya</summary>
+        <div class="cfg-panel">
+          <div class="cfg-grid">
+            <label class="cfg-item">Mode
+              <select id="cfgm">
+                <option value="a">Americano</option>
+                <option value="m">Mexicano</option>
+              </select>
+            </label>
+            <label class="cfg-item" id="npl">Jumlah Pemain
+              <input id="cfgn" type="number" min="4" max="40">
+            </label>
+            <label class="cfg-item" id="mxl" style="display:none">Grup A
+              <input id="cfgga" type="number" min="0" max="40">
+            </label>
+            <label class="cfg-item" id="mxl2" style="display:none">Grup B
+              <input id="cfggb" type="number" min="0" max="40">
+            </label>
+            <label class="cfg-item">Jumlah Ronde
+              <input id="cfgr" type="number" min="1" max="40">
+            </label>
+            <label class="cfg-item">Jumlah Court
+              <input id="cfgc" type="number" min="1" max="10">
+            </label>
+            <label class="cfg-item">Total Game/Match
+              <input id="cfgg" type="number" min="1" max="30">
+            </label>
+            <label class="cfg-item">Mix Partner
+              <select id="cfgx">
+                <option value="0">Tidak</option>
+                <option value="1">Ya</option>
+              </select>
+            </label>
+            <label class="cfg-item">Fix Partner
+              <select id="cfgf">
+                <option value="0">Tidak</option>
+                <option value="1">Ya</option>
+              </select>
+            </label>
+            <label class="cfg-item" id="psl" style="display:none">Pairing Mexicano
+              <select id="cfgps">
+                <option value="c">Klasik (grup 4)</option>
+                <option value="o">Open</option>
+              </select>
+              <button type="button" class="btn sm" id="psinfo" style="margin-top:6px">ℹ️ Lihat ilustrasi</button>
+            </label>
+            <label class="cfg-item">Prize Pool
+              <select id="cfgp">
+                <option value="0">Tidak</option>
+                <option value="1">Ya</option>
+              </select>
+            </label>
+            <label class="cfg-item" id="pbl" style="display:none">Buy-in/Orang (Rp)
+              <input id="cfgi" type="number" min="0" step="1000">
+            </label>
+            <label class="cfg-item">Biaya Lapangan (Rp)
+              <input id="cfgl" type="number" min="0" step="1000">
+            </label>
+            <label class="cfg-item">Biaya Bola (Rp)
+              <input id="cfgb" type="number" min="0" step="1000">
+            </label>
+          </div>
+
+          <div class="cfg-grid">
+            <label class="cfg-item">Judul Sesi
+              <input id="cfgt" type="text" placeholder="Padel hari ini">
+            </label>
+            <label class="cfg-item">Ket. Lapangan
+              <input id="cfgkl" type="text" placeholder="3 court 2 jam">
+            </label>
+            <label class="cfg-item">Ket. Bola
+              <input id="cfgkb" type="text" placeholder="Bola Wilson 2 tube">
+            </label>
+          </div>
+
+          <div class="row">
+            <button class="btn" id="rg">🔀 Acak Ulang Sisa Jadwal</button>
+            <button class="btn" id="exp-json">💾 Backup Data</button>
+            <button class="btn" id="imp-json">📂 Restore Data</button>
+            <input type="file" id="imp-file" accept=".json" style="display:none">
+          </div>
+          <p class="hint" style="margin-bottom:0">Jadwal disusun otomatis agar jumlah main merata dan lawan/partner bervariasi. Centang <b>Belum dateng</b> jika pemain telat; saat dicentang ulang (hadir), sisa jadwal otomatis disusun ulang agar jumlah mainnya mengejar.</p>
+        </div>
+      </details>
+
+      <div class="cfg-panel" style="margin-bottom:12px">
+        <textarea id="bulk" class="text-box" placeholder="Tempel daftar nama pemain (contoh: 1. Rudi, 2. Kris, ...) atau ketik satu nama per baris" aria-label="Daftar nama pemain" style="min-height:84px;margin-bottom:8px"></textarea>
+        <textarea id="bulk2" class="text-box" placeholder="Grup B: tempel daftar nama (kolom di atas = Grup A)" aria-label="Daftar nama Grup B" style="display:none;min-height:84px;margin-bottom:8px"></textarea>
+        <div class="row">
+          <button class="btn primary" id="ra">Pakai Daftar Nama Ini</button>
+          <button class="btn danger" id="rn">Hapus Semua Nama</button>
+        </div>
+      </div>
+
+      <details class="cfgd" id="pld" open>
+        <summary><span id="pls">Daftar Pemain</span></summary>
+        <div class="pl" id="pl"></div>
+      </details>
+
+      <p class="note" id="eq-hint" style="margin-bottom:8px"></p>
+      <div id="bal-warn" class="warn-box bal-warn" style="display:none"></div>
+      <p class="note" id="mt"></p>
+      <div class="row">
+        <button class="btn danger" id="rs">Hapus Semua Skor</button>
+        <button class="btn danger" id="rw">Reset &amp; Susun Ulang Semua</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: PEMBAYARAN -->
+    <section class="seg" id="sg-b">
+      <h2>Patungan &amp; Pembayaran</h2>
+      <div class="rek-card" id="rek-card">
+        <h3>Rekening Tujuan</h3>
+        <div class="rek-opts">
+          <button type="button" class="rek-opt" data-rk="bca"><b>BCA</b><span>Rudi Susanto</span><span>0282388888</span></button>
+          <button type="button" class="rek-opt" data-rk="other"><b>Others</b><span>Isi sendiri</span></button>
+        </div>
+        <div id="rek-other">
+          <input id="rk-bank" type="text" placeholder="Bank / e-wallet (mis. Mandiri, OVO)" aria-label="Bank atau e-wallet" autocomplete="off">
+          <input id="rk-nama" type="text" placeholder="Atas nama" aria-label="Atas nama" autocomplete="off">
+          <input id="rk-no" type="text" inputmode="numeric" placeholder="Nomor rekening / HP" aria-label="Nomor rekening" autocomplete="off">
+        </div>
+        <div class="rek-line"><span id="rek-show"></span><button type="button" class="btn sm" id="rek-copy">📋 Salin nomor</button></div>
+      </div>
+      <div id="pay-ui"></div>
+      <h3>Teks Rekap WhatsApp</h3>
+      <textarea id="ptx" class="text-box" readonly aria-label="Teks pembayaran" style="min-height:200px;font-family:monospace;font-size:0.85rem"></textarea>
+      <div class="row" style="margin:10px 0 14px">
+        <button class="btn primary" id="pcp">📋 Salin Teks WhatsApp</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav id="bn" aria-label="Navigasi" style="display:none">
+  <div id="bn-inner">
+    <button data-s="r" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M6.5 6.5c3.5 3.5 3.5 7.5 0 11M17.5 6.5c-3.5 3.5-3.5 7.5 0 11"/></svg>
+      <span>Ronde</span>
+    </button>
+    <button data-s="k">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Klasemen</span>
+    </button>
+    <button data-s="p" id="nav-p">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Pemain</span>
+    </button>
+    <button data-s="b" id="nav-b">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Bayar</span>
+    </button>
+  </div>
+</nav>
+
+<div id="res" role="dialog" aria-label="Hasil sesi"></div>
+<div id="wz" role="dialog" aria-label="Setup sesi"></div>
+<div id="psm" role="dialog" aria-label="Sistem pairing Mexicano"></div>
+<div id="sym" role="dialog" aria-label="Sinkronisasi"></div>
+<div id="lock" role="dialog" aria-label="Masuk admin">
+  <div class="lock-box">
+    <div class="lock-ico">🔒</div>
+    <h2 id="lock-h">Masuk Admin</h2>
+    <p class="note" id="lock-p"></p>
+    <input id="lock-pin" type="password" autocomplete="current-password" placeholder="PIN admin" aria-label="PIN admin">
+    <div id="lock-err" class="lock-err" role="alert"></div>
+    <button type="button" class="btn lime" id="lock-go">Masuk</button>
+  </div>
+</div>
+
+<script>
+const NAMES = ["Rudi","Kris","Khia","Apin","Stephen","Dryan","Sandy","Ben","Yuyung","Hery","Denny Hotdog","Andi Boardgame","Vito","Cenli","Ian","Rendi","Yoga","Kevin","Jey","Robin"];
+const SESS_KEY = "amer_sessions_v1";
+const makeId = () => "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function defaultState(title = "Sesi Padel") {
+  return {
+    id: makeId(),
+    TT: title,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    done: false,
+    P: NAMES.map(n => ({ n, from: 1, out: false })),
+    R: 20,
+    W: [],
+    sc: {},
+    paid: {}
+  };
+}
+
+let sessions = [];
+let activeId = null;
+let viewMode = "list";
+let st = defaultState();
+let cur = 0;
+
+/* Salinan cadangan di IndexedDB: lebih cepat tersimpan permanen daripada localStorage,
+   supaya data tetap selamat kalau aplikasi/browser tiba-tiba ditutup paksa. */
+const IDBX = { db: null, timer: null, seen: {}, ready: false, pending: false };  /* ready = pemulihan sudah dibaca; sebelum itu jangan menimpa cadangan */
+function idbOpen() {
+  if (IDBX.db) return Promise.resolve(IDBX.db);
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open("padel_safe", 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore("kv");
+      rq.onsuccess = () => { IDBX.db = rq.result; res(IDBX.db); };
+      rq.onerror = rq.onblocked = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+function idbTx(db, mode) { try { return db.transaction("kv", mode, { durability: "strict" }); } catch (e) { return db.transaction("kv", mode); } }
+const idbReq = rq => new Promise(res => { rq.onsuccess = () => res(rq.result); rq.onerror = () => res(undefined); });
+function idbWrite() {
+  if (RO) return;
+  if (!IDBX.ready) { IDBX.pending = true; return; }
+  if (!IDBX.db) { idbOpen().then(db => { if (db) idbWriteNow(db); }); return; }
+  idbWriteNow(IDBX.db);   /* tanpa jeda asinkron, supaya sempat dimulai walau halaman sedang ditutup */
+}
+function idbWriteNow(db) {
+  try {
+    const os = idbTx(db, "readwrite").objectStore("kv"), ids = sessions.map(x => x.id);
+    sessions.forEach(x => { if (x === st || IDBX.seen[x.id] !== x.updatedAt) { os.put(x, "s:" + x.id); IDBX.seen[x.id] = x.updatedAt; } });
+    os.put({ ids, activeId, ts: Date.now(), resume: (viewMode === "session" && st && st.id) || null }, "meta");
+    const rq = os.getAllKeys();
+    rq.onsuccess = () => (rq.result || []).forEach(k => { if (typeof k === "string" && k.indexOf("s:") === 0 && ids.indexOf(k.slice(2)) < 0) os.delete(k); });
+  } catch (e) {}
+}
+function idbSchedule(now) { clearTimeout(IDBX.timer); if (now) idbWrite(); else IDBX.timer = setTimeout(idbWrite, 120); }
+const isPristineSess = x => !x.done && !Object.keys(x.sc || {}).length && !Object.keys(x.paid || {}).length && !x.PB && !x.CL && !x.CB && JSON.stringify((x.P || []).map(p => p.n)) === JSON.stringify(NAMES);
+async function idbRecover() {
+  if (RO) return;
+  const db = await idbOpen();
+  if (!db) return;
+  const os = db.transaction("kv", "readonly").objectStore("kv");
+  const kq = os.getAllKeys(), vq = os.getAll();
+  const [keys, vals] = await Promise.all([idbReq(kq), idbReq(vq)]);
+  if (!keys || !vals) return;
+  const map = {};
+  keys.forEach((k, i) => { map[k] = vals[i]; });
+  const meta = map.meta;
+  if (!meta || !Array.isArray(meta.ids)) return;
+  let restored = 0;
+  meta.ids.forEach(id => {
+    const x = map["s:" + id];
+    if (!x || !Array.isArray(x.P) || !Array.isArray(x.W)) return;
+    if (!x.sc) x.sc = {};
+    if (!x.paid) x.paid = {};
+    const i = sessions.findIndex(y => y.id === id);
+    if (i < 0) { sessions.push(x); restored++; }
+    else if ((x.updatedAt || 0) > (sessions[i].updatedAt || 0)) { if (st === sessions[i]) st = x; sessions[i] = x; restored++; }
+  });
+  if (restored) {
+    sessions = sessions.filter(x => !isPristineSess(x) || meta.ids.indexOf(x.id) >= 0);
+    if (!sessions.length) return;
+    sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    if (sessions.indexOf(st) < 0) { st = sessions[0]; activeId = st.id; }
+    saveSessions();
+    if (viewMode === "list") { header(); renderSessionList(); } else { cur = Math.max(0, Math.min(cur, st.W.length - 1)); draw(); }
+    toast("Data sesi dipulihkan dari cadangan otomatis.");
+  }
+  /* kembali ke permainan yang sedang berjalan kalau penanda di localStorage ikut hilang */
+  if (viewMode === "list" && meta.resume && Date.now() - (meta.ts || 0) < 12 * 3600 * 1000) {
+    const x = sessions.find(y => y.id === meta.resume);
+    if (x && !x.done) openSession(x.id, "r");
+  }
+}
+/* Ingat sesi yang sedang dibuka, supaya setelah aplikasi ditutup paksa langsung kembali ke permainan */
+function markResume() {
+  try { if (!RO && viewMode === "session" && st && st.id) localStorage.setItem("padel_resume", JSON.stringify({ id: st.id, ts: Date.now() })); } catch (e) {}
+}
+function tryResume() {
+  if (RO) return false;
+  try {
+    const r = JSON.parse(localStorage.getItem("padel_resume") || "null");
+    const x = r && Date.now() - r.ts < 12 * 3600 * 1000 && sessions.find(y => y.id === r.id);
+    if (x && !x.done) { openSession(x.id, "r"); return true; }
+  } catch (e) {}
+  return false;
+}
+
+let storageOk = true, toastT = null;
+function showStorWarn() {
+  const el = document.getElementById("stor-warn");
+  if (!el) return;
+  el.style.display = storageOk ? "none" : "block";
+  if (!storageOk) el.innerHTML = "<b>Data tidak tersimpan.</b> Penyimpanan browser diblokir atau penuh (biasanya karena mode private atau browser dalam aplikasi chat). Data akan hilang saat tab ditutup. Buka lewat Safari atau Chrome biasa, lalu gunakan Backup.";
+}
+function toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { el.style.display = "none"; }, 5000);
+}
+function askPersist() {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+}
+function saveSessions() {
+  if (RO) return;
+  try {
+    localStorage.setItem(SESS_KEY, JSON.stringify({ activeId, list: sessions }));
+    if (!storageOk) { storageOk = true; showStorWarn(); }
+  } catch (e) {
+    if (storageOk) { storageOk = false; showStorWarn(); }
+  }
+  markResume();
+  idbSchedule();
+}
+
+function loadSessions() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SESS_KEY) || "null");
+    if (raw && Array.isArray(raw.list)) {
+      sessions = raw.list;
+      activeId = raw.activeId || (sessions[0] && sessions[0].id) || null;
+      return;
+    }
+  } catch (e) {}
+
+  try {
+    let migrated = null;
+    const x = JSON.parse(localStorage.getItem("amer3") || "null");
+    if (x && x.P && x.W) {
+      migrated = x;
+    } else {
+      const o = JSON.parse(localStorage.getItem("amer2") || "null");
+      if (o && o.P) {
+        migrated = {
+          P: o.P.map(n => ({ n, from: 1, out: false })),
+          R: o.R || 20,
+          W: o.W || [],
+          sc: o.sc || {}
+        };
+      }
+    }
+    if (migrated) {
+      if (!migrated.id) migrated.id = makeId();
+      if (!migrated.TT || !migrated.TT.trim()) migrated.TT = "Sesi Padel Sebelumnya";
+      if (!migrated.createdAt) migrated.createdAt = Date.now();
+      migrated.updatedAt = Date.now();
+      if (!migrated.sc) migrated.sc = {};
+      if (!migrated.paid) migrated.paid = {};
+      sessions = [migrated];
+      activeId = migrated.id;
+      saveSessions();
+      return;
+    }
+  } catch (e) {}
+
+  const initial = defaultState("Americano Padel");
+  sessions = [initial];
+  activeId = initial.id;
+  saveSessions();
+}
+
+loadSessions();
+try { localStorage.setItem("__probe", "1"); localStorage.removeItem("__probe"); }
+catch (e) { storageOk = false; showStorWarn(); }
+askPersist();
+document.addEventListener("click", askPersist, { once: true });
+if (sessions.length && activeId) {
+  const found = sessions.find(s => s.id === activeId);
+  if (found) st = found;
+  else { st = sessions[0]; activeId = st.id; }
+}
+if (!st.sc) st.sc = {};
+if (!st.paid) st.paid = {};
+
+/* Theme handling */
+function applyTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  const btn = document.getElementById("theme-btn");
+  if (btn) btn.textContent = t === "dark" ? "☀️" : t === "light" ? "🌙" : "🌓";
+}
+let savedTheme = "auto";
+try { savedTheme = localStorage.getItem("amer_theme") || "auto"; } catch (e) {}
+applyTheme(savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  savedTheme = isDark ? "light" : "dark";
+  try { localStorage.setItem("amer_theme", savedTheme); } catch (e) {}
+  applyTheme(savedTheme);
+};
+
+const TG = () => Math.max(1, Math.floor(+st.T) || 4);
+const cname = c => (st.CN && st.CN[c] && String(st.CN[c]).trim()) || ("Court " + (c + 1));
+const save = () => {
+  st.updatedAt = Date.now();
+  const idx = sessions.findIndex(s => s.id === st.id);
+  if (idx >= 0) sessions[idx] = st;
+  else {
+    if (!st.id) st.id = makeId();
+    sessions.unshift(st);
+  }
+  activeId = st.id;
+  saveSessions();
+};
+const locked = () => { let m = -1; for (const k in st.sc) m = Math.max(m, +k.split("-")[0]); return m + 1; };
+const rdone = (r, obj = st) => obj.W[r] && obj.W[r].m.length > 0 && obj.W[r].m.every((_, c) => obj.sc[r + "-" + c] !== undefined);
+const nm = (i, obj = st) => (obj.P[i] && obj.P[i].n.trim()) || ("Pemain " + (i + 1));
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/* Session List & Standings Helper */
+function computeStandings(s) {
+  const tg = Math.max(1, Math.floor(+s.T) || 4);
+  const T = s.P.map((p, i) => ({ i, g: 0, l: 0, pl: 0, by: 0, w: 0, lo: 0, t: 0 }));
+  let doneR = 0;
+  (s.W || []).forEach((R, r) => {
+    R.m.forEach((m, c) => {
+      const v = s.sc && s.sc[r + "-" + c];
+      if (v === undefined) return;
+      [[m[0], m[1], v], [m[2], m[3], tg - v]].forEach(([x, y, scVal]) => [x, y].forEach(i => {
+        const t = T[i];
+        if (!t) return;
+        t.g += scVal; t.l += tg - scVal; t.pl++;
+        if (scVal * 2 > tg) t.w++;
+        else if (scVal * 2 < tg) t.lo++;
+        else t.t++;
+      }));
+    });
+    if (rdone(r, s)) {
+      doneR++;
+      R.b.forEach(i => { if (T[i]) T[i].by++; });
+    }
+  });
+  T.forEach(t => { t.m = (tg / 2) * t.by; t.pts = t.g + t.m; t.d = t.g - t.l; });
+  const V = T.filter(t => t.pl > 0 || t.by > 0 || (s.P[t.i] && !s.P[t.i].out));
+  V.sort(s.S == "p"
+    ? (a, b) => b.pts - a.pts || b.d - a.d || b.w - a.w || nm(a.i, s).localeCompare(nm(b.i, s))
+    : (a, b) => b.w - a.w || b.d - a.d || b.pts - a.pts || nm(a.i, s).localeCompare(nm(b.i, s)));
+  return { V, doneR };
+}
+
+function getSessionSummary(s) {
+  const { V, doneR } = computeStandings(s);
+  const totalR = (s.W && s.W.length) || s.R || 0;
+  const isFinished = !!s.done || (totalR > 0 && doneR >= totalR);
+  const hasPlayed = V.some(t => t.pl > 0 || t.by > 0);
+  const leader = hasPlayed && V[0] ? `${nm(V[0].i, s)} (${V[0].w}W · ${V[0].pts}p)` : "Belum ada skor";
+  const activePlayers = s.P.filter(p => !p.out).length;
+  return { doneR, totalR, isFinished, leader, activePlayers };
+}
+
+function toggleSessionDone(id, forceVal) {
+  const target = sessions.find(s => s.id === id);
+  if (!target) return;
+  const info = getSessionSummary(target);
+  const nextVal = forceVal !== undefined ? !!forceVal : !info.isFinished;
+  target.done = nextVal;
+  target.updatedAt = Date.now();
+  saveSessions();
+  if (nextVal) toast("Sesi selesai. Simpan cadangan lewat tombol Backup Semua Sesi di daftar sesi.");
+  if (viewMode === "list") {
+    renderSessionList();
+    header();
+  } else {
+    header();
+  }
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  try { if (mode === "list") localStorage.removeItem("padel_resume"); } catch (e) {}
+  idbSchedule(mode === "list");
+  const isList = mode === "list";
+  document.body.classList.toggle("list-mode", isList);
+  document.getElementById("list-btn").style.display = isList ? "none" : "inline-grid";
+  document.getElementById("sg-list").style.display = isList ? "block" : "none";
+  document.getElementById("sess-app").style.display = isList ? "none" : "block";
+  document.getElementById("bn").style.display = isList ? "none" : "flex";
+  window.scrollTo(0, 0);
+  if (isList) {
+    header();
+    renderSessionList();
+  } else {
+    draw();
+    markResume();
+  }
+}
+
+function openSession(id, tab = "r") {
+  const found = sessions.find(s => s.id === id);
+  if (!found) return;
+  st = found;
+  activeId = st.id;
+  if (!st.sc) st.sc = {};
+  if (!st.paid) st.paid = {};
+  const fx = st.P.some(p => p.from > 1);
+  if (fx) st.P.forEach(p => p.from = 1);
+  if (fx || (st.M == "m" ? st.W.length === 0 : st.W.length !== st.R)) {
+    gen(Math.min(locked(), st.W.length));
+  }
+  cur = Math.max(0, Math.min(locked(), st.W.length - 1));
+  saveSessions();
+  document.querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x.id === "sg-" + tab));
+  document.querySelectorAll("#bn button").forEach(x => x.classList.toggle("on", x.dataset.s === tab));
+  setViewMode("session");
+}
+
+function duplicateSession(id) {
+  const src = sessions.find(s => s.id === id);
+  if (!src) return;
+  const copy = clone(src);
+  copy.id = makeId();
+  const baseTitle = (src.TT && src.TT.trim()) || "Sesi Padel";
+  copy.TT = baseTitle.replace(/\s*\(Salinan(?:\s+\d+)?\)$/i, "") + " (Salinan)";
+  copy.createdAt = Date.now();
+  copy.updatedAt = Date.now();
+  copy.done = false;
+  copy.sc = {};
+  copy.paid = {};
+  copy.W = [];
+  st = copy;
+  activeId = st.id;
+  cur = 0;
+  gen(0);
+  sessions.unshift(st);
+  saveSessions();
+  setViewMode("session");
+}
+
+function deleteSession(id) {
+  sessions = sessions.filter(s => s.id !== id);
+  if (activeId === id) {
+    activeId = sessions[0] ? sessions[0].id : null;
+    if (sessions[0]) st = sessions[0];
+  }
+  saveSessions();
+  renderSessionList();
+  header();
+}
+
+function renderSessionList() {
+  const el = document.getElementById("sess-list");
+  if (!sessions.length) {
+    el.innerHTML = `<div class="sess-empty">
+      <h3 style="margin-top:0">Belum Ada Sesi Mabar</h3>
+      <p class="note">Klik tombol <b>+ Setup Baru</b> di pojok kanan atas untuk mulai menyusun jadwal Americano atau Mexicano.</p>
+      <button class="btn lime" id="empty-new">+ Setup Baru</button>
+    </div>`;
+    const b = document.getElementById("empty-new");
+    if (b) b.onclick = wzOpen;
+    return;
+  }
+
+  el.innerHTML = sessions.map(s => {
+    const info = getSessionSummary(s);
+    const title = s.TT && s.TT.trim() ? s.TT.trim() : "Americano Padel";
+    const modeLabel = s.M == "m" ? "MEXICANO" : "AMERICANO";
+    const typeLabel = s.MX ? "MIX" : s.FP ? "FIX" : (s.M == "m" && s.PS == "o" ? "OPEN" : "");
+    const dateStr = new Date(s.updatedAt || s.createdAt || Date.now()).toLocaleDateString("id-ID", {
+      day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+    return `<div class="sess-card ${s.id === activeId ? "active" : ""} ${info.isFinished ? "is-done" : ""}" data-open="${esc(s.id)}">
+      <div class="sess-top">
+        <div style="min-width:0">
+          <div class="sess-title">${esc(title)}</div>
+          <div class="sess-date">Update: ${dateStr}</div>
+        </div>
+        <div class="sess-badges">
+          <span class="badge lime">${modeLabel}</span>
+          ${typeLabel ? `<span class="badge">${typeLabel}</span>` : ""}
+          <span class="badge ${info.isFinished ? "done" : ""}">${info.isFinished ? "✓ Selesai" : "Berjalan"}</span>
+        </div>
+      </div>
+      <div class="sess-stats">
+        <span>👥 <b>${info.activePlayers}</b> Pemain</span>
+        <span>🎾 <b>${info.doneR}/${info.totalR}</b> Ronde</span>
+        <span>🏆 <b>${esc(info.leader)}</b></span>
+      </div>
+      <div class="sess-actions">
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn sm primary" data-act="open" data-id="${esc(s.id)}">Buka Sesi</button>
+          <button type="button" class="btn sm" data-act="lb" data-id="${esc(s.id)}">🏆 Klasemen</button>
+          <button type="button" class="btn sm ${info.isFinished ? "" : "good"}" data-act="finish" data-id="${esc(s.id)}">${info.isFinished ? "↩️ Buka Lagi" : "✅ Selesaikan"}</button>
+        </div>
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn sm" data-act="dup" data-id="${esc(s.id)}">📋 Duplikat</button>
+          <button type="button" class="btn sm danger" data-act="del" data-id="${esc(s.id)}">🗑️ Hapus</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  el.querySelectorAll(".sess-card").forEach(card => {
+    card.onclick = e => {
+      if (e.target.closest("[data-act]")) return;
+      openSession(card.dataset.open, "r");
+    };
+  });
+  el.querySelectorAll('[data-act="open"]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); openSession(btn.dataset.id, "r"); };
+  });
+  el.querySelectorAll('[data-act="lb"]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); openSession(btn.dataset.id, "k"); };
+  });
+  el.querySelectorAll('[data-act="finish"]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); toggleSessionDone(btn.dataset.id); };
+  });
+  el.querySelectorAll('[data-act="dup"]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); duplicateSession(btn.dataset.id); };
+  });
+  el.querySelectorAll('[data-act="del"]').forEach(btn => {
+    let t = null;
+    btn.onclick = e => {
+      e.stopPropagation();
+      if (t) {
+        clearTimeout(t);
+        t = null;
+        deleteSession(btn.dataset.id);
+        return;
+      }
+      btn.textContent = "⚠️ Yakin Hapus?";
+      t = setTimeout(() => {
+        t = null;
+        if (document.body.contains(btn)) btn.textContent = "🗑️ Hapus";
+      }, 4000);
+    };
+  });
+}
+
+document.getElementById("list-btn").onclick = () => setViewMode("list");
+
+/* Matchmaking Algorithms */
+function genM(from) {
+  const n = st.P.length;
+  st.W = st.W.slice(0, from);
+  from = st.W.length;
+  if (from >= st.R || (from > 0 && !rdone(from - 1))) return;
+  const r = from;
+  const pts = Array(n).fill(0), pl = Array(n).fill(0), last = Array(n).fill(-1);
+  st.W.forEach((X, ri) => {
+    X.m.forEach((m, c) => {
+      const v = st.sc[ri + "-" + c];
+      m.forEach((i, k) => { pl[i]++; last[i] = ri; if (v !== undefined) pts[i] += k < 2 ? v : TG() - v; });
+    });
+    if (rdone(ri)) X.b.forEach(i => { pts[i] += TG() / 2; });
+  });
+  const av = [];
+  for (let i = 0; i < n; i++) if (!st.P[i].out && st.P[i].from <= r + 1) av.push(i);
+  const c = Math.min(Math.floor(av.length / 4), st.C > 0 ? st.C : 99);
+  if (!c) { st.W.push({ b: av, m: [] }); return; }
+  const key = {}; av.forEach(i => key[i] = Math.random());
+  /* Keadilan dulu (paling sedikit main), lalu yang belum lama main; kalau masih seri, yang peringkatnya lebih tinggi main, supaya satu court isinya peringkat yang berdekatan */
+  av.sort((x, y) => pl[x] - pl[y] || last[x] - last[y] || pts[y] - pts[x] || key[x] - key[y]);
+  const play = av.slice(0, 4 * c), bye = av.slice(4 * c).sort((x, y) => x - y);
+  play.sort((x, y) => pts[y] - pts[x] || key[x] - key[y]);
+  const m = [], N = play.length;
+  for (let q = 0; q < c; q++) {
+    if (st.PS == "o") {
+      /* Open: court q = 2 peringkat teratas yang tersisa + 2 peringkat terbawah yang tersisa. Tim: #atas & #terbawah lawan #atas2 & #terbawah2 */
+      m.push([play[2 * q], play[N - 1 - 2 * q], play[2 * q + 1], play[N - 2 - 2 * q]]);
+    } else {
+      const [a, b, e, d] = play.slice(4 * q, 4 * q + 4);
+      m.push([a, d, b, e]);
+    }
+  }
+  st.W.push({ b: bye, m });
+}
+
+function genFP(from) {
+  const n = st.P.length, RR = st.R, mex = st.M == "m", nt = Math.floor(n / 2);
+  st.W = st.W.slice(0, from);
+  from = st.W.length;
+  if (mex && (from >= RR || (from > 0 && !rdone(from - 1)))) return;
+  const opp = Array.from({ length: nt }, () => Array(nt).fill(0)), pl = Array(nt).fill(0), last = Array(nt).fill(-1), pts = Array(nt).fill(0);
+  const add = (r, w) => {
+    w.m.forEach((m, c) => {
+      const a = m[0] >> 1, b = m[2] >> 1;
+      if (a >= nt || b >= nt) return;
+      opp[a][b]++; opp[b][a]++; pl[a]++; pl[b]++; last[a] = r; last[b] = r;
+      const v = st.sc[r + "-" + c];
+      if (v !== undefined) { pts[a] += v; pts[b] += TG() - v; }
+    });
+    if (rdone(r)) new Set(w.b.map(i => i >> 1)).forEach(t => { if (t < nt) pts[t] += TG() / 2; });
+  };
+  st.W.forEach((w, r) => add(r, w));
+  for (let r = from; r < RR; r++) {
+    const av = [];
+    for (let i = 0; i < n; i++) if (!st.P[i].out && st.P[i].from <= r + 1) av.push(i);
+    const avs = new Set(av), tm = [];
+    for (let t = 0; t < nt; t++) if (avs.has(2 * t) && avs.has(2 * t + 1)) tm.push(t);
+    const c = Math.min(Math.floor(tm.length / 2), st.C > 0 ? st.C : 99);
+    if (!c) { st.W.push({ b: av, m: [] }); if (mex) break; continue; }
+    const key = {}; tm.forEach(t => key[t] = Math.random());
+    tm.sort((x, y) => pl[x] - pl[y] || last[x] - last[y] || key[x] - key[y]);
+    const play = tm.slice(0, 2 * c);
+    let order = null;
+    if (mex) order = play.slice().sort((x, y) => pts[y] - pts[x] || key[x] - key[y]);
+    else {
+      let bc = Infinity;
+      for (let t = 0; t < 6; t++) {
+        const a = play.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        const k = q => 2 * opp[a[2 * q]][a[2 * q + 1]] + 1;
+        for (let pass = 0, imp = true; imp && pass < 40; pass++) {
+          imp = false;
+          for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+            const ci = i >> 1, cj = j >> 1;
+            if (ci === cj) continue;
+            const b0 = k(ci) + k(cj);
+            [a[i], a[j]] = [a[j], a[i]];
+            if (k(ci) + k(cj) < b0) imp = true;
+            else [a[i], a[j]] = [a[j], a[i]];
+          }
+        }
+        let tot = 0; for (let q = 0; q < c; q++) tot += k(q);
+        if (tot < bc) { bc = tot; order = a; }
+      }
+    }
+    const m = [], ps = new Set();
+    for (let q = 0; q < c; q++) {
+      const A = order[2 * q], B = order[2 * q + 1], x = [2 * A, 2 * A + 1, 2 * B, 2 * B + 1];
+      m.push(x); x.forEach(i => ps.add(i));
+    }
+    const w = { b: av.filter(i => !ps.has(i)), m };
+    st.W.push(w); add(r, w);
+    if (mex) break;
+  }
+}
+
+function genFPbest(from) {
+  from = Math.min(from, st.W.length);
+  if (st.M == "m") { genFP(from); return; }
+  const base = st.W.slice(0, from);
+  let bw = null, bs = Infinity;
+  for (let t = 0; t < 20; t++) {
+    st.W = base.slice();
+    genFP(from);
+    const nt = Math.floor(st.P.length / 2), M = Array.from({ length: nt }, () => Array(nt).fill(0)), pl = Array(nt).fill(0);
+    st.W.forEach(w => w.m.forEach(m => {
+      const a = m[0] >> 1, b = m[2] >> 1;
+      if (a >= nt || b >= nt) return;
+      M[a][b]++; M[b][a]++; pl[a]++; pl[b]++;
+    }));
+    let sc = 0;
+    for (let a = 0; a < nt; a++) for (let b = a + 1; b < nt; b++) if (pl[a] && pl[b]) sc += M[a][b] ? M[a][b] * M[a][b] : 1000;
+    if (sc < bs) { bs = sc; bw = st.W; }
+  }
+  st.W = bw;
+}
+
+function genMX(from) {
+  const n = st.P.length, RR = st.R, mex = st.M == "m";
+  st.W = st.W.slice(0, from);
+  from = st.W.length;
+  if (mex && (from >= RR || (from > 0 && !rdone(from - 1)))) return;
+  const part = [], opp = [];
+  for (let i = 0; i < n; i++) { part.push(Array(n).fill(0)); opp.push(Array(n).fill(0)); }
+  const pl = Array(n).fill(0), last = Array(n).fill(-1), pts = Array(n).fill(0);
+  const add = (r, w) => {
+    w.m.forEach((x, c) => {
+      const [a, b, e, d] = x;
+      part[a][b]++; part[b][a]++; part[e][d]++; part[d][e]++;
+      [[a, e], [a, d], [b, e], [b, d]].forEach(([p, q]) => { opp[p][q]++; opp[q][p]++; });
+      const v = st.sc[r + "-" + c];
+      x.forEach((i, k) => { pl[i]++; last[i] = r; if (v !== undefined) pts[i] += k < 2 ? v : TG() - v; });
+    });
+    if (rdone(r)) w.b.forEach(i => { pts[i] += TG() / 2; });
+  };
+  st.W.forEach((w, r) => add(r, w));
+  const pp = (x, y) => 4 * (2 * (part[x][y] + opp[x][y]) + 1) + 6 * (2 * part[x][y] + 1);
+  const op = (x, y) => 3 * (2 * (part[x][y] + opp[x][y]) + 1) + 2 * (2 * opp[x][y] + 1);
+  const cc = (a, b, c, d) => pp(a, b) + pp(c, d) + op(a, c) + op(a, d) + op(b, c) + op(b, d);
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  for (let r = from; r < RR; r++) {
+    const A = [], B = [];
+    for (let i = 0; i < n; i++) if (!st.P[i].out && st.P[i].from <= r + 1) (st.P[i].g ? B : A).push(i);
+    const c = Math.min(Math.floor(A.length / 2), Math.floor(B.length / 2), st.C > 0 ? st.C : 99);
+    if (!c) { st.W.push({ b: A.concat(B), m: [] }); if (mex) break; continue; }
+    const key = {}; A.concat(B).forEach(i => key[i] = Math.random());
+    const srt = L => L.sort((x, y) => pl[x] - pl[y] || last[x] - last[y] || key[x] - key[y]);
+    srt(A); srt(B);
+    const pa = A.slice(0, 2 * c), pb = B.slice(0, 2 * c), bye = A.slice(2 * c).concat(B.slice(2 * c)).sort((x, y) => x - y);
+    let best = null;
+    if (mex) {
+      const by = (x, y) => pts[y] - pts[x] || key[x] - key[y];
+      pa.sort(by); pb.sort(by); best = [];
+      for (let q = 0; q < c; q++) best.push([pa[2 * q], pb[2 * q + 1], pa[2 * q + 1], pb[2 * q]]);
+    } else {
+      let bc = Infinity;
+      for (let t = 0; t < 5; t++) {
+        const a = shuf(pa.slice()), b = shuf(pb.slice()), k = q => cc(a[2 * q], b[2 * q], a[2 * q + 1], b[2 * q + 1]);
+        for (let pass = 0, imp = true; imp && pass < 40; pass++) {
+          imp = false;
+          for (const L of [a, b]) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+            const ci = i >> 1, cj = j >> 1, b0 = k(ci) + (cj !== ci ? k(cj) : 0);
+            [L[i], L[j]] = [L[j], L[i]];
+            const b1 = k(ci) + (cj !== ci ? k(cj) : 0);
+            if (b1 < b0) imp = true;
+            else [L[i], L[j]] = [L[j], L[i]];
+          }
+        }
+        let tot = 0; for (let q = 0; q < c; q++) tot += k(q);
+        if (tot < bc) { bc = tot; best = []; for (let q = 0; q < c; q++) best.push([a[2 * q], b[2 * q], a[2 * q + 1], b[2 * q + 1]]); }
+      }
+    }
+    const w = { b: bye, m: best };
+    st.W.push(w); add(r, w);
+    if (mex) break;
+  }
+}
+
+function setG(gi, v) {
+  v = Math.max(0, Math.min(40, v | 0));
+  const lk = locked();
+  let used = 0;
+  st.W.slice(0, lk).forEach(X => {
+    X.m.forEach(m => m.forEach(i => used = Math.max(used, i + 1)));
+    X.b.forEach(i => used = Math.max(used, i + 1));
+  });
+  const cnt = () => st.P.filter(p => (p.g ? 1 : 0) == gi).length;
+  while (cnt() > v) {
+    let k = -1;
+    for (let i = st.P.length - 1; i >= 0; i--) if ((st.P[i].g ? 1 : 0) == gi) { k = i; break; }
+    if (k < 0 || (lk > 0 && k < used)) break;
+    st.P.splice(k, 1);
+  }
+  while (cnt() < v) st.P.push({ n: "Pemain " + (st.P.length + 1), from: 1, out: false, g: gi });
+  regen();
+}
+
+function gen(from) {
+  if (st.FP) { genFPbest(from); return; }
+  from = Math.min(from, st.W.length);
+  if (st.M == "m") { (st.MX ? genMX : genM)(from); return; }
+  const base = st.W.slice(0, from);
+  let bw = null, bs = Infinity, bu = Infinity;
+  const K = st.P.length > 28 ? 6 : 12;
+  /* Kalau masih ada 1-3 pasang yang belum bertemu, coba lagi (sampai 3x lipat) supaya semua pemain bertemu */
+  for (let t = 0; t < K * 3 && (t < K || (bu > 0 && bu <= 3)); t++) {
+    st.W = base.slice();
+    (st.MX ? genMX : gen1)(from);
+    const n = st.P.length, M = Array.from({ length: n }, () => Array(n).fill(0)), pl = Array(n).fill(0);
+    st.W.forEach(X => X.m.forEach(m => {
+      m.forEach(i => pl[i]++);
+      for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) { M[m[a]][m[b]]++; M[m[b]][m[a]]++; }
+    }));
+    let s = 0, u = 0;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (pl[a] && pl[b]) { if (M[a][b]) s += M[a][b] * M[a][b]; else { s += 1000; u++; } }
+    if (s < bs) { bs = s; bw = st.W; bu = u; }
+  }
+  st.W = bw;
+}
+
+function gen1(from) {
+  const n = st.P.length, RR = st.R;
+  st.W = st.W.slice(0, from);
+  from = st.W.length;
+  const part = [], opp = [];
+  for (let i = 0; i < n; i++) { part.push(Array(n).fill(0)); opp.push(Array(n).fill(0)); }
+  const pl = Array(n).fill(0), last = Array(n).fill(-1), bs = Array(n).fill(0);  /* bs = sudah duduk berturut-turut berapa ronde */
+  const add = (r, m) => m.forEach(x => {
+    const [a, b, c, d] = x;
+    part[a][b]++; part[b][a]++; part[c][d]++; part[d][c]++;
+    [[a, c], [a, d], [b, c], [b, d]].forEach(([p, q]) => { opp[p][q]++; opp[q][p]++; });
+    x.forEach(i => { pl[i]++; last[i] = r; });
+  });
+  const upBs = w => { const ps = new Set(w.m.flat()), bset = new Set(w.b); for (let i = 0; i < n; i++) bs[i] = ps.has(i) ? 0 : bset.has(i) ? bs[i] + 1 : 0; };
+  st.W.forEach((w, r) => { add(r, w.m); upBs(w); });
+  const pp = (x, y) => 4 * (2 * (part[x][y] + opp[x][y]) + 1) + 6 * (2 * part[x][y] + 1);
+  const op = (x, y) => 3 * (2 * (part[x][y] + opp[x][y]) + 1) + 2 * (2 * opp[x][y] + 1);
+  const cc = (a, b, c, d) => pp(a, b) + pp(c, d) + op(a, c) + op(a, d) + op(b, c) + op(b, d);
+  for (let r = from; r < RR; r++) {
+    const av = [];
+    for (let i = 0; i < n; i++) if (!st.P[i].out && st.P[i].from <= r + 1) av.push(i);
+    const c = Math.min(Math.floor(av.length / 4), st.C > 0 ? st.C : 99);
+    if (!c) { st.W.push({ b: av, m: [] }); continue; }
+    const key = {}; av.forEach(i => key[i] = Math.random());
+    av.sort((x, y) => pl[x] - pl[y] || key[x] - key[y]);
+    const LK = i => { const v = st.P[i].lc; return v >= 0 && v < c ? v : -1; };
+    const shuf = L => { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+    /* Keadilan dulu: yang main paling sedikit wajib main. Siapa yang duduk dipilih di antara pemain dengan jumlah main sama,
+       berdasarkan siapa yang paling baru bertemu; duduk berturut-turut dibatasi maksimal 2 ronde. */
+    const cutPl = pl[av[4 * c - 1]];
+    let must = av.filter(i => pl[i] < cutPl), tie = av.filter(i => pl[i] === cutPl);
+    const forced = tie.filter(i => bs[i] >= 2);
+    if (forced.length && must.length + forced.length <= 4 * c) { must = must.concat(forced); tie = tie.filter(i => bs[i] < 2); }
+    const need = 4 * c - must.length, cands = [];
+    if (tie.length <= need) cands.push(must.concat(tie));
+    else for (let t = 0; t < 8; t++) cands.push(must.concat(shuf(tie.slice()).slice(0, need)));
+    let best = null, bc = Infinity, bye = null;
+    for (const play of cands) {
+      const inP = new Set(play), by = av.filter(i => !inP.has(i)).sort((x, y) => x - y);
+      let lockOn = false;
+      if (play.some(i => LK(i) >= 0)) {
+        const cnt = Array(c).fill(0);
+        play.forEach(i => { const l = LK(i); if (l >= 0) cnt[l]++; });
+        lockOn = cnt.every(x => x <= 4);
+      }
+      let pen = 0; by.forEach(i => { pen += 15 * bs[i]; });
+      for (let t = 0; t < 3; t++) {
+        let a;
+        if (lockOn) {
+          const sl = Array.from({ length: c }, () => []);
+          play.forEach(i => { const l = LK(i); if (l >= 0) sl[l].push(i); });
+          const fr = shuf(play.filter(i => LK(i) < 0));
+          sl.forEach(x => { while (x.length < 4) x.push(fr.pop()); shuf(x); });
+          a = sl.flat();
+        } else a = shuf(play.slice());
+        const k = q => cc(a[4 * q], a[4 * q + 1], a[4 * q + 2], a[4 * q + 3]);
+        for (let pass = 0, imp = true; imp && pass < 40; pass++) {
+          imp = false;
+          for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+            const ci = i >> 2, cj = j >> 2;
+            if (lockOn && ci !== cj) {
+              const li = LK(a[i]), lj = LK(a[j]);
+              if ((li >= 0 && li !== cj) || (lj >= 0 && lj !== ci)) continue;
+            }
+            const b0 = k(ci) + (cj !== ci ? k(cj) : 0);
+            [a[i], a[j]] = [a[j], a[i]];
+            const b1 = k(ci) + (cj !== ci ? k(cj) : 0);
+            if (b1 < b0) imp = true;
+            else [a[i], a[j]] = [a[j], a[i]];
+          }
+        }
+        let tot = pen; for (let q = 0; q < c; q++) tot += k(q);
+        if (tot < bc) { bc = tot; best = a; bye = by; }
+      }
+    }
+    const m = []; for (let q = 0; q < c; q++) m.push(best.slice(4 * q, 4 * q + 4));
+    st.W.push({ b: bye, m }); add(r, m); upBs({ m, b: bye });
+  }
+}
+
+const regen = () => { gen(locked()); cur = Math.max(0, Math.min(cur, st.W.length - 1)); save(); draw(); };
+
+function setN(v) {
+  v = Math.max(4, Math.min(40, v | 0 || 4));
+  const lk = locked();
+  let used = 0;
+  st.W.slice(0, lk).forEach(X => X.m.forEach(m => m.forEach(i => used = Math.max(used, i + 1))) || X.b.forEach(i => used = Math.max(used, i + 1)));
+  v = Math.max(v, used);
+  while (st.P.length > v) st.P.pop();
+  while (st.P.length < v) st.P.push({ n: "Pemain " + (st.P.length + 1), from: 1, out: false });
+  regen();
+}
+function setR(v) { v = Math.max(locked(), Math.max(1, Math.min(40, v | 0 || 1))); st.R = v; regen(); }
+
+const loc = (r, i) => {
+  const R = st.W[r];
+  for (let c = 0; c < R.m.length; c++) { const k = R.m[c].indexOf(i); if (k >= 0) return ["m", c, k]; }
+  return ["b", 0, R.b.indexOf(i)];
+};
+const get = (R, l) => l[0] == "m" ? R.m[l[1]][l[2]] : R.b[l[2]];
+const put = (R, l, v) => { if (l[0] == "m") R.m[l[1]][l[2]] = v; else R.b[l[2]] = v; };
+function change(r, l, n) {
+  const R = st.W[r], o = get(R, l);
+  if (o === n) return;
+  const l2 = loc(r, n);
+  put(R, l, n); put(R, l2, o);
+  if (st.M != "m" && !st.FP) {
+    const from = Math.max(locked(), r + 1);
+    if (from < st.W.length) {
+      gen(from);
+      cur = Math.max(0, Math.min(cur, st.W.length - 1));
+      toast("Sisa jadwal disusun ulang agar jumlah main tetap merata.");
+    }
+  }
+  save(); draw();
+}
+
+function sel(l, v) {
+  const R = st.W[cur], bye = new Set(R.b), L = R.m.flat().concat(R.b).sort((a, b) => a - b);
+  let h = `<select data-l="${l.join(",")}" aria-label="Ganti pemain">`;
+  L.forEach(i => h += `<option value="${i}" ${i === v ? "selected" : ""}>${esc(nm(i))}${bye.has(i) && i !== v ? " (bye)" : ""}</option>`);
+  return h + "</select>";
+}
+
+/* Header & Tabs */
+function header() {
+  if (viewMode === "list") {
+    document.getElementById("hdr-title").textContent = "Americano Padel";
+    const doneCnt = sessions.filter(s => getSessionSummary(s).isFinished).length;
+    document.getElementById("hdr-meta").innerHTML = `
+      <span class="badge lime">${sessions.length} Sesi</span>
+      ${doneCnt ? `<span class="badge done">${doneCnt} Selesai</span>` : ""}
+      <span>Citra Padel Club</span>
+    `;
+    return;
+  }
+  document.getElementById("hdr-title").textContent = st.TT && st.TT.trim() ? st.TT.trim() : "Americano Padel";
+  const activeCount = st.P.filter(p => !p.out).length;
+  const doneRounds = st.W.filter((_, r) => rdone(r)).length;
+  const isFinished = !!st.done || (st.W.length > 0 && doneRounds >= st.W.length);
+  const modeLabel = st.M == "m" ? "MEXICANO" : "AMERICANO";
+  const typeLabel = st.MX ? "MIX PARTNER" : st.FP ? "FIX PARTNER" : (st.M == "m" && st.PS == "o" ? "OPEN" : "");
+  document.getElementById("hdr-meta").innerHTML = `
+    <span class="badge lime">${modeLabel}</span>
+    ${typeLabel ? `<span class="badge">${typeLabel}</span>` : ""}
+    <span class="badge ${isFinished ? "done" : ""}">${isFinished ? "✓ Selesai" : "Berjalan"}</span>
+    <span>${activeCount} Pemain · ${doneRounds}/${st.W.length} Ronde</span>
+  `;
+}
+
+function tabs() {
+  const t = document.getElementById("tabs");
+  t.innerHTML = "";
+  st.W.forEach((_, r) => {
+    const b = document.createElement("button");
+    b.textContent = "R" + (r + 1);
+    b.className = (r == cur ? "on " : "") + (rdone(r) ? "done" : "");
+    b.onclick = () => { cur = r; draw(); };
+    t.appendChild(b);
+  });
+  const activeBtn = t.children[cur];
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+}
+
+document.getElementById("prev-r").onclick = () => { if (cur > 0) { cur--; draw(); } };
+document.getElementById("next-r").onclick = () => { if (cur < st.W.length - 1) { cur++; draw(); } };
+
+/* Round View */
+function setScore(c, val) {
+  const k = cur + "-" + c;
+  const maxG = TG();
+  if (val === null || val === undefined || val < 0 || val > maxG || st.sc[k] === val) {
+    delete st.sc[k];
+  } else {
+    st.sc[k] = val;
+  }
+  const had = st.W.length;
+  if (st.M == "m" && locked() <= cur + 1) {
+    gen(cur + 1);
+    if (st.W.length > had) cur = st.W.length - 1;
+  }
+  save();
+  draw();
+}
+
+function round() {
+  const el = document.getElementById("round");
+  const hdr = document.getElementById("round-hdr");
+  const R = st.W[cur];
+  if (!R) { el.innerHTML = ""; hdr.innerHTML = ""; return; }
+
+  const scoredCount = R.m.filter((_, c) => st.sc[cur + "-" + c] !== undefined).length;
+  hdr.innerHTML = `<span>Ronde ${cur + 1} dari ${st.W.length} · Target ${TG()} game</span><span>${scoredCount}/${R.m.length} Court selesai</span>`;
+
+  let h = "";
+  if (!R.m.length) h += `<p class="hint">Pemain yang hadir kurang dari 4 di ronde ini.</p>`;
+
+  const maxG = TG();
+  const useStepper = maxG > 10;
+
+  R.m.forEach((m, c) => {
+    const v = st.sc[cur + "-" + c];
+    const vB = v === undefined ? undefined : maxG - v;
+
+    const renderPicker = (sd) => {
+      const curVal = sd === "a" ? v : vB;
+      if (useStepper) {
+        const decVal = curVal === undefined ? Math.floor(maxG / 2) : Math.max(0, curVal - 1);
+        const incVal = curVal === undefined ? Math.ceil(maxG / 2) : Math.min(maxG, curVal + 1);
+        return `<div class="stepper">
+          <button type="button" data-c="${c}" data-side="${sd}" data-v="${decVal}" aria-label="Kurangi skor">−</button>
+          <span>${curVal === undefined ? "–" : curVal}</span>
+          <button type="button" data-c="${c}" data-side="${sd}" data-v="${incVal}" aria-label="Tambah skor">+</button>
+        </div>`;
+      }
+      const cols = maxG + 1 <= 6 ? maxG + 1 : Math.ceil((maxG + 1) / 2);
+      const btns = Array.from({ length: maxG + 1 }, (_, x) =>
+        `<button type="button" data-c="${c}" data-side="${sd}" data-v="${x}" class="${curVal === x ? "on" : ""}">${x}</button>`
+      ).join("");
+      return `<div class="vc" style="grid-template-columns:repeat(${cols},1fr)">${btns}</div>`;
+    };
+
+    h += `<div class="court">
+      <div class="ch">
+        <input class="cn" data-c="${c}" value="${esc(st.CN && st.CN[c] || "")}" placeholder="Court ${c + 1}" aria-label="Nama court ${c + 1}" maxlength="24">
+        ${v !== undefined ? `<span class="sb">${v} – ${vB}</span>` : `<span class="sb pending">Belum skor</span>`}
+      </div>
+      <div class="cm">
+        <div class="tc ${v !== undefined && v * 2 > maxG ? "w" : ""}">
+          <div class="tn">${sel(["m", c, 0], m[0])}${sel(["m", c, 1], m[1])}</div>
+          ${renderPicker("a")}
+        </div>
+        <div class="tc r ${v !== undefined && v * 2 < maxG ? "w" : ""}">
+          <div class="tn">${sel(["m", c, 2], m[2])}${sel(["m", c, 3], m[3])}</div>
+          ${renderPicker("b")}
+        </div>
+      </div>
+    </div>`;
+  });
+
+  if (R.b.length) {
+    h += `<div class="byes-card"><b>🪑 Bye (+${TG() / 2} poin):</b>${R.b.map((b, k) => sel(["b", 0, k], b)).join("")}</div>`;
+  }
+  h += `<div class="row" style="margin:12px 0 14px"><button class="btn" id="shf">🔀 Acak Ulang Sisa Jadwal</button></div>`;
+  el.innerHTML = h;
+
+  document.getElementById("shf").onclick = regen;
+  el.querySelectorAll("[data-side]").forEach(b => b.onclick = () => {
+    const c = +b.dataset.c, x = +b.dataset.v;
+    const nv = b.dataset.side === "a" ? x : maxG - x;
+    setScore(c, nv);
+  });
+  el.querySelectorAll(".cn").forEach(x => x.oninput = () => { st.CN = st.CN || []; st.CN[+x.dataset.c] = x.value; save(); });
+  el.querySelectorAll("select").forEach(s => s.onchange = () => change(cur, s.dataset.l.split(",").map((x, i) => i ? +x : x), +s.value));
+}
+
+/* Standings & Payment */
+let LV = [];
+const rp = x => "Rp " + Math.round(x).toLocaleString("id-ID");
+const prz = V => {
+  if (!st.PB) return null;
+  const iu = st.IU == null ? 10000 : +st.IU, pool = iu * V.length, pb = V.length > 3 ? 5000 : 0;
+  return { n: V.length, iu, pool, pb, p1: Math.max(0, Math.round(pool * 0.75) - pb), p2: Math.round(pool * 0.25) };
+};
+
+const payMap = Vp => {
+  const n = Vp.length, cost = (+st.CL || 0) + (+st.CB || 0), Z = prz(Vp);
+  if (!n || (!cost && !Z)) return null;
+  const share = Math.ceil(cost / n), stake = Z ? Z.iu : 0, M = {};
+  Vp.forEach((t, k) => {
+    const prize = Z ? (k == 0 ? Z.p1 : k == 1 ? Z.p2 : (k == n - 1 ? Z.pb : 0)) : 0;
+    const owed = share + stake;
+    M[t.i] = { owed, prize, net: owed - prize };
+  });
+  return M;
+};
+
+/* Rekening tujuan pembayaran: BCA (tetap) atau Others (diisi sendiri) */
+const REK_BCA = { bank: "BCA", nama: "Rudi Susanto", no: "0282388888" };
+function normRek(s) {
+  if (s.RKM !== "bca" && s.RKM !== "other") {
+    if (s.RK) { s.RKM = "other"; s.RB = s.RK; s.RN = s.RN || ""; s.RX = s.RX || ""; }  /* teks rekening lama tetap dipakai */
+    else s.RKM = "bca";
+  }
+}
+function rekInfo() {
+  normRek(st);
+  if (st.RKM === "bca") return REK_BCA;
+  return { bank: (st.RB || "").trim(), nama: (st.RN || "").trim(), no: (st.RX || "").trim() };
+}
+const rekText = () => { const r = rekInfo(); return [r.bank, r.nama, r.no].filter(Boolean).join(" "); };
+function rekRender() {
+  normRek(st);
+  const A = document.activeElement, r = rekInfo();
+  document.querySelectorAll(".rek-opt").forEach(b => b.classList.toggle("on", b.dataset.rk === st.RKM));
+  document.getElementById("rek-other").style.display = st.RKM === "other" ? "grid" : "none";
+  [["rk-bank", "RB"], ["rk-nama", "RN"], ["rk-no", "RX"]].forEach(([id, k]) => {
+    const e = document.getElementById(id);
+    if (e !== A && e.value !== (st[k] || "")) e.value = st[k] || "";
+  });
+  const t = rekText();
+  document.getElementById("rek-show").textContent = t ? "Transfer ke: " + t : "Isi data rekening di atas.";
+  document.getElementById("rek-copy").style.display = r.no ? "" : "none";
+}
+async function copyPlain(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (x) {
+    try { const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; }
+    catch (y) { return false; }
+  }
+}
+
+function payText() {
+  const V = LV.filter(t => t.pl > 0 || t.by > 0), n = V.length;
+  const np = (() => { const q = new Set(); st.P.forEach((p, i) => { if (!p.out) q.add(i); }); V.forEach(t => q.add(t.i)); return q.size; })();
+  const CL = +st.CL || 0, CB = +st.CB || 0, tot = CL + CB, f = x => Math.round(x).toLocaleString("id-ID");
+  const L = [st.TT || "Padel hari ini"];
+  if (CL) L.push((st.KL || "Lapangan") + " " + f(CL));
+  if (CB) L.push((st.KB || "Bola") + " " + f(CB));
+  if (tot && np) { L.push(""); L.push(f(tot) + "/" + np + "=" + f(Math.ceil(tot / np))); }
+  const Z = n ? prz(V) : null;
+  if (Z) {
+    L.push("");
+    L.push("Prize pool " + f(Z.iu) + "/orang = " + f(Z.pool));
+    L.push("Juara 1 " + nm(V[0].i) + " " + f(Z.p1));
+    if (n > 1) L.push("Juara 2 " + nm(V[1].i) + " " + f(Z.p2));
+    if (Z.pb) L.push("Hadiah hiburan " + nm(V[n - 1].i) + " " + f(Z.pb));
+  }
+  const PM = payMap(V);
+  if (PM && n) {
+    L.push("");
+    L.push("Bayar:");
+    V.forEach(t => {
+      const p = PM[t.i];
+      L.push(nm(t.i) + " " + (p.net > 0 ? f(p.net) : p.net == 0 ? "lunas" : "terima " + f(-p.net)) + (st.paid && st.paid[t.i] && p.net > 0 ? " ✅" : ""));
+    });
+  }
+  const rt = rekText();
+  if (rt && (tot || st.PB)) { L.push(""); L.push("Transfer ke: " + rt); }  /* tampil selama ada yang perlu dibayar */
+  return L.join("\n");
+}
+
+function renderPayUI() {
+  rekRender();
+  const box = document.getElementById("pay-ui");
+  const V = LV.filter(t => t.pl > 0 || t.by > 0);
+  const PM = payMap(V);
+  const navB = document.getElementById("nav-b");
+  const oldDot = navB.querySelector(".nav-dot");
+  if (oldDot) oldDot.remove();
+
+  if (!PM || !V.length) {
+    box.innerHTML = `<div class="pay-pill" style="margin-bottom:12px">Isi biaya lapangan/bola atau aktifkan prize pool di tab <b>Pemain → Pengaturan Sesi</b> untuk melihat rincian patungan otomatis.</div>`;
+    return;
+  }
+
+  const payers = V.filter(t => PM[t.i].net > 0);
+  const paidCount = payers.filter(t => st.paid && st.paid[t.i]).length;
+  if (payers.length > 0 && paidCount < payers.length) {
+    const dot = document.createElement("span");
+    dot.className = "nav-dot";
+    navB.appendChild(dot);
+  }
+
+  const totalCost = (+st.CL || 0) + (+st.CB || 0);
+  const Z = prz(V);
+  let html = `<div class="pay-summary">
+    ${totalCost ? `<div class="pay-pill">Total Lapangan &amp; Bola: <b>${rp(totalCost)}</b></div>` : ""}
+    ${Z ? `<div class="pay-pill">Prize Pool: <b>${rp(Z.pool)}</b></div>` : ""}
+    ${payers.length ? `<div class="pay-pill">Status Lunas: <b>${paidCount}/${payers.length} pemain</b></div>` : ""}
+  </div>
+  <p class="hint" style="margin-top:0">Tap kartu pemain di bawah untuk menandai sudah transfer (otomatis menambah tanda ✅ di teks WhatsApp):</p>
+  <div class="pay-list">`;
+
+  V.forEach(t => {
+    const p = PM[t.i];
+    const isPaid = !!(st.paid && st.paid[t.i]);
+    const isReceiver = p.net <= 0;
+    const statusText = p.net > 0 ? (isPaid ? "Lunas ✅" : "Bayar " + rp(p.net)) : p.net === 0 ? "Impas (0)" : "Terima " + rp(-p.net);
+    html += `<div class="pay-card ${isPaid || isReceiver ? "paid" : ""}" data-pi="${t.i}" data-net="${p.net}">
+      <div class="pay-card-info">
+        <div class="pay-card-name">${esc(nm(t.i))}</div>
+        <div class="pay-card-sub">Iuran ${rp(p.owed)}${p.prize ? ` − Hadiah ${rp(p.prize)}` : ""}</div>
+      </div>
+      <span class="pay-tag">${statusText}</span>
+    </div>`;
+  });
+  html += `</div>`;
+  box.innerHTML = html;
+
+  box.querySelectorAll(".pay-card").forEach(card => {
+    card.onclick = () => {
+      const idx = +card.dataset.pi;
+      const net = +card.dataset.net;
+      if (net <= 0) return;
+      st.paid = st.paid || {};
+      st.paid[idx] = !st.paid[idx];
+      save();
+      renderPayUI();
+      ptx();
+    };
+  });
+}
+
+function ptx() {
+  const e = document.getElementById("ptx");
+  if (e) e.value = payText();
+}
+
+function stand() {
+  const T = st.P.map((p, i) => ({ i, g: 0, l: 0, pl: 0, by: 0, w: 0, lo: 0, t: 0, f: [] }));
+  st.W.forEach((R, r) => {
+    R.m.forEach((m, c) => {
+      const v = st.sc[r + "-" + c];
+      if (v === undefined) return;
+      [[m[0], m[1], v], [m[2], m[3], TG() - v]].forEach(([x, y, s]) => [x, y].forEach(i => {
+        const t = T[i];
+        t.g += s; t.l += TG() - s; t.pl++;
+        const k = s * 2 > TG() ? "w" : s * 2 < TG() ? "l" : "t";
+        t[k == "l" ? "lo" : k]++;
+        t.f.push(k);
+      }));
+    });
+    if (rdone(r)) R.b.forEach(i => { T[i].by++; });
+  });
+  T.forEach(t => { t.m = TG() / 2 * t.by; t.pts = t.g + t.m; t.d = t.g - t.l; });
+  const V = T.filter(t => t.pl > 0 || t.by > 0 || !st.P[t.i].out);
+  document.getElementById("lbs").value = st.S || "w";
+  V.sort(st.S == "p"
+    ? (a, b) => b.pts - a.pts || b.d - a.d || b.w - a.w || nm(a.i).localeCompare(nm(b.i))
+    : (a, b) => b.w - a.w || b.d - a.d || b.pts - a.pts || nm(a.i).localeCompare(nm(b.i)));
+  LV = V;
+
+  document.getElementById("st").innerHTML = V.map((t, k) => `
+    <div class="lr r${k < 3 && t.pl > 0 ? k + 1 : 0}">
+      <div class="lm">
+        <span class="nn"><span class="rk">${k + 1}</span><span class="ln">${esc(nm(t.i))}</span></span>
+        <span class="c">${t.pl}</span>
+        <span class="c"><b class="gw">${t.w}</b>-<b class="gl">${t.lo}</b>-<b class="gt">${t.t}</b></span>
+        <span class="c ${t.d > 0 ? "gw" : t.d < 0 ? "gl" : ""}">${t.d > 0 ? "+" + t.d : t.d}</span>
+        <span class="c">${t.m}</span>
+        <span class="c pt">${t.pts}</span>
+      </div>
+      <div class="dots">${t.f.slice(-10).map(x => `<i class="${x}"></i>`).join("")}</div>
+    </div>`).join("");
+
+  renderPayUI();
+  ptx();
+}
+
+/* Player Panel */
+function panel() {
+  const n = st.P.length, pl = Array(n).fill(0);
+  st.W.forEach(R => R.m.forEach(m => m.forEach(i => pl[i]++)));
+  const mx = Math.max(0, ...st.P.map((p, i) => p.out ? 0 : pl[i]));
+  const outCount = st.P.filter(p => p.out).length;
+  const act = st.P.map((_, i) => i).filter(i => !st.P[i].out), bal = { bad: false };
+  if (act.length && !st.FP) {
+    const vals = act.map(i => pl[i]);
+    bal.mn = Math.min(...vals); bal.mx = Math.max(...vals);
+    bal.bad = bal.mx - bal.mn > 1;
+    bal.low = act.filter(i => pl[i] === bal.mn); bal.high = act.filter(i => pl[i] === bal.mx);
+  }
+  document.getElementById("pls").textContent = `Daftar Pemain (${st.P.length})${outCount ? ` · ${outCount} belum datang` : ""}`;
+
+  const navP = document.getElementById("nav-p");
+  const oldDot = navP.querySelector(".nav-dot");
+  if (oldDot) oldDot.remove();
+  if (outCount > 0 || bal.bad) {
+    const dot = document.createElement("span");
+    dot.className = "nav-dot";
+    navP.appendChild(dot);
+  }
+
+  document.getElementById("cfgn").value = n;
+  document.getElementById("cfgr").value = st.R;
+  document.getElementById("cfgm").value = st.M || "a";
+  document.getElementById("cfgf").value = st.FP ? "1" : "0";
+  document.getElementById("cfgx").value = st.MX ? "1" : "0";
+  document.getElementById("cfgps").value = st.PS == "o" ? "o" : "c";
+  document.getElementById("psl").style.display = st.M == "m" && !st.FP && !st.MX ? "flex" : "none";
+  document.getElementById("npl").style.display = st.MX ? "none" : "flex";
+  document.getElementById("mxl").style.display = st.MX ? "flex" : "none";
+  document.getElementById("mxl2").style.display = st.MX ? "flex" : "none";
+  document.getElementById("cfgga").value = st.P.filter(p => !p.g).length;
+  document.getElementById("cfggb").value = st.P.filter(p => p.g).length;
+  document.getElementById("bulk2").style.display = st.MX ? "block" : "none";
+  document.getElementById("cfgg").value = TG();
+  document.getElementById("cfgp").value = st.PB ? "1" : "0";
+  document.getElementById("cfgi").value = st.IU == null ? 10000 : st.IU;
+  document.getElementById("pbl").style.display = st.PB ? "flex" : "none";
+  document.getElementById("cfgl").value = st.CL || "";
+  document.getElementById("cfgt").value = st.TT || "";
+  document.getElementById("cfgkl").value = st.KL || "";
+  document.getElementById("cfgkb").value = st.KB || "";
+  document.getElementById("cfgb").value = st.CB || "";
+  document.getElementById("cfgc").value = Math.min(st.C > 0 ? st.C : 99, Math.floor(n / 4));
+
+  const lockOK = st.M != "m" && !st.FP && !st.MX;
+  const mxc = Math.max(1, Math.min(Math.floor(st.P.length / 4), st.C > 0 ? st.C : 99));
+
+  const row = (p, i, num) => `
+    <div class="pc ${p.out ? "is-out" : ""}">
+      <span class="pc-num">${num}</span>
+      ${st.FP ? `<span class="badge">Tim ${(i >> 1) + 1}</span>` : ""}
+      <input class="nm" value="${esc(p.n)}" placeholder="Pemain ${i + 1}" data-i="${i}" aria-label="Nama pemain ${i + 1}">
+      ${st.FP ? `
+        <button type="button" class="mv-btn" data-mv="-1" data-i="${i}" title="Geser naik">↑</button>
+        <button type="button" class="mv-btn" data-mv="1" data-i="${i}" title="Geser turun">↓</button>
+      ` : ""}
+      <label class="sm"><input type="checkbox" class="ab" data-i="${i}" ${p.out ? "checked" : ""}>Belum dtg</label>
+      ${lockOK ? `
+        <select class="lk" data-i="${i}" aria-label="Court lock">
+          <option value="">Court: Bebas</option>
+          ${Array.from({ length: mxc }, (_, q) => `<option value="${q}"${p.lc === q ? " selected" : ""}>📌 ${esc(cname(q))}</option>`).join("")}
+        </select>` : ""}
+      <small class="${!p.out && pl[i] < mx ? "off" : ""}">main ${pl[i]}</small>
+    </div>`;
+
+  document.getElementById("pl").innerHTML = st.MX
+    ? `<div class="mx">${[0, 1].map(gi => {
+        let k = 0;
+        return `<div class="mxc"><b class="mxh">Grup ${gi ? "B" : "A"}</b>${st.P.map((p, i) => (p.g ? 1 : 0) == gi ? row(p, i, ++k) : "").join("")}</div>`;
+      }).join("")}</div>`
+    : st.P.map((p, i) => row(p, i, i + 1)).join("");
+
+  document.querySelectorAll("#pl .nm").forEach(x => x.oninput = () => { st.P[+x.dataset.i].n = x.value; save(); tabs(); round(); stand(); });
+  document.querySelectorAll("#pl .ab").forEach(x => x.onchange = () => { st.P[+x.dataset.i].out = x.checked; regen(); });
+  document.querySelectorAll("#pl .lk").forEach(x => x.onchange = () => { st.P[+x.dataset.i].lc = x.value === "" ? -1 : +x.value; regen(); });
+  document.querySelectorAll("#pl .mv-btn").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, d = +b.dataset.mv, j = i + d;
+    if (j < 0 || j >= st.P.length) return;
+    [st.P[i], st.P[j]] = [st.P[j], st.P[i]];
+    regen();
+  });
+
+  document.getElementById("eq-hint").textContent = eqHint();
+  const bw = document.getElementById("bal-warn");
+  if (bal.bad) {
+    const lst = L => L.slice(0, 6).map(i => esc(nm(i))).join(", ") + (L.length > 6 ? ", …" : "");
+    bw.innerHTML = `<b>Jumlah main belum merata.</b> Paling sedikit (${bal.mn}×): ${lst(bal.low)}. Paling banyak (${bal.mx}×): ${lst(bal.high)}. Ronde yang sudah ada skornya tidak bisa diubah, jadi selisih hanya bisa dikejar di sisa ronde.<br><button type="button" class="btn sm" id="bal-fix">Seimbangkan sisa jadwal</button>`;
+    bw.style.display = "block";
+    document.getElementById("bal-fix").onclick = regen;
+  } else bw.style.display = "none";
+
+  const mt = new Set();
+  st.W.forEach(R => R.m.forEach(m => {
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) mt.add(Math.min(m[a], m[b]) * 100 + Math.max(m[a], m[b]));
+  }));
+  const miss = [];
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (pl[a] && pl[b] && !mt.has(a * 100 + b)) miss.push(nm(a) + " & " + nm(b));
+  document.getElementById("mt").textContent = st.FP
+    ? "Fix partner: urutan 1 & 2, 3 & 4, dst. menjadi satu tim tetap. Gunakan tombol ↑/↓ untuk menukar pasangan."
+    : st.M == "m"
+      ? "Mode Mexicano: pasangan setiap ronde disusun otomatis dari klasemen terbaru."
+      : miss.length
+        ? `Belum bertemu (lawan/partner): ${miss.length} pasang${miss.length <= 12 ? " — " + miss.join(", ") : ""}.`
+        : "✅ Semua pemain sudah bertemu, baik sebagai lawan maupun partner.";
+}
+
+function draw() { header(); tabs(); round(); stand(); panel(); }
+
+function arm(id, label, fn) {
+  const b = document.getElementById(id);
+  let t = null;
+  b.onclick = () => {
+    if (t) { clearTimeout(t); t = null; b.textContent = label; fn(); return; }
+    b.textContent = "⚠️ Yakin? Tap lagi";
+    t = setTimeout(() => { t = null; b.textContent = label; }, 4000);
+  };
+}
+
+arm("rs", "Hapus Semua Skor", () => { st.sc = {}; st.done = false; save(); draw(); });
+arm("rw", "Reset & Susun Ulang Semua", () => { st.sc = {}; st.paid = {}; st.done = false; gen(0); cur = 0; save(); draw(); });
+document.getElementById("rg").onclick = regen;
+
+[["cfgt", "TT"], ["cfgkl", "KL"], ["cfgkb", "KB"]].forEach(([id, k]) => {
+  document.getElementById(id).oninput = e => { st[k] = e.target.value; save(); header(); ptx(); };
+});
+
+document.querySelectorAll(".rek-opt").forEach(b => b.onclick = () => { st.RKM = b.dataset.rk; save(); rekRender(); ptx(); });
+[["rk-bank", "RB"], ["rk-nama", "RN"], ["rk-no", "RX"]].forEach(([id, k]) => {
+  document.getElementById(id).oninput = e => { st[k] = e.target.value; save(); rekRender(); ptx(); };
+});
+document.getElementById("rek-copy").onclick = async () => {
+  const b = document.getElementById("rek-copy"), no = rekInfo().no, ok = await copyPlain(no);
+  b.textContent = ok ? "✅ Tersalin" : "Nomor: " + no;
+  setTimeout(() => { b.textContent = "📋 Salin nomor"; }, 2200);
+};
+
+document.getElementById("pcp").onclick = async () => {
+  const e = document.getElementById("ptx"), b = document.getElementById("pcp");
+  let ok = false;
+  try { await navigator.clipboard.writeText(e.value); ok = true; }
+  catch (x) { try { e.select(); ok = document.execCommand("copy"); } catch (y) {} }
+  b.textContent = ok ? "✅ Tersalin!" : "Tahan teks lalu salin";
+  setTimeout(() => { b.textContent = "📋 Salin Teks WhatsApp"; }, 2200);
+};
+
+/* Backup & Restore JSON */
+document.getElementById("exp-json").onclick = () => {
+  const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (st.TT || "padel-session").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+document.getElementById("imp-json").onclick = () => document.getElementById("imp-file").click();
+document.getElementById("imp-all").onclick = () => document.getElementById("imp-file").click();
+document.getElementById("exp-all").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "americano-padel", version: 1, exportedAt: Date.now(), list: sessions }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "padel-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+document.getElementById("imp-file").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (data && Array.isArray(data.list)) {
+        const have = new Set(sessions.map(x => x.id));
+        const add = data.list.filter(x => x && x.id && Array.isArray(x.P) && Array.isArray(x.W) && !have.has(x.id));
+        add.forEach(x => { if (!x.sc) x.sc = {}; if (!x.paid) x.paid = {}; });
+        sessions = sessions.concat(add).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        saveSessions();
+        if (viewMode === "list") { renderSessionList(); header(); }
+        const skip = data.list.length - add.length;
+        alert(add.length + " sesi dipulihkan" + (skip ? " (" + skip + " dilewati karena sudah ada atau tidak valid)." : "."));
+      } else if (data && Array.isArray(data.P) && Array.isArray(data.W)) {
+        data.id = makeId();
+        data.createdAt = Date.now();
+        data.updatedAt = Date.now();
+        if (!data.sc) data.sc = {};
+        if (!data.paid) data.paid = {};
+        st = data;
+        sessions.unshift(st);
+        activeId = st.id;
+        cur = 0;
+        saveSessions();
+        setViewMode("session");
+        alert("Data sesi berhasil dipulihkan dan ditambahkan ke daftar sesi!");
+      } else alert("Format file backup tidak valid.");
+    } catch (err) { alert("Gagal membaca file backup."); }
+  };
+  r.readAsText(f);
+  e.target.value = "";
+};
+
+document.getElementById("cfgp").onchange = e => { st.PB = +e.target.value; save(); panel(); stand(); };
+document.getElementById("cfgi").onchange = e => { st.IU = Math.max(0, +e.target.value || 0); save(); stand(); };
+document.getElementById("cfgl").onchange = e => { st.CL = Math.max(0, +e.target.value || 0); save(); stand(); };
+document.getElementById("cfgb").onchange = e => { st.CB = Math.max(0, +e.target.value || 0); save(); stand(); };
+document.getElementById("cfgm").onchange = e => { st.M = e.target.value; regen(); };
+document.getElementById("cfgps").onchange = e => { setPS(e.target.value); };
+document.getElementById("psinfo").onclick = e => { e.preventDefault(); psOpen(); };
+document.getElementById("cfgf").onchange = e => { st.FP = +e.target.value; if (st.FP) st.MX = 0; regen(); };
+document.getElementById("cfgx").onchange = e => {
+  st.MX = +e.target.value;
+  if (st.MX) {
+    st.FP = 0;
+    if (!st.P.some(p => p.g)) {
+      const h = Math.ceil(st.P.length / 2);
+      st.P.forEach((p, i) => { p.g = i >= h ? 1 : 0; });
+    }
+  }
+  regen();
+};
+document.getElementById("cfgga").onchange = e => setG(0, +e.target.value);
+document.getElementById("cfggb").onchange = e => setG(1, +e.target.value);
+document.getElementById("cfgg").onchange = e => {
+  st.T = Math.max(1, Math.min(30, Math.floor(+e.target.value) || 4));
+  for (const k in st.sc) if (st.sc[k] > st.T) delete st.sc[k];
+  save(); regen();
+};
+document.getElementById("lbs").onchange = e => { st.S = e.target.value; save(); stand(); };
+
+const parseNames = t => {
+  const lines = t.split(/\r?\n/), isN = l => /^\s*\d+\s*[.)\-:]/.test(l), clean = x => x.replace(/^[\s.\-:,;*•]+/, "").replace(/[\s.]+$/, "").trim(), ok = x => /[\p{L}\p{N}]/u.test(x);
+  const nl = lines.filter(isN);
+  if (nl.length >= 2) {
+    const h = lines.find(l => l.trim() && !isN(l));
+    return { names: nl.map(l => clean(l.replace(/^\s*\d+\s*[.)\-:]\s*/, ""))).filter(ok), title: h ? h.trim().replace(/[\s:]+$/, "") : "" };
+  }
+  return { names: t.split(/[\n,;]+/).map(x => x.trim()).filter(ok), title: "" };
+};
+
+document.getElementById("ra").onclick = () => {
+  if (st.MX) {
+    const A = parseNames(document.getElementById("bulk").value).names.slice(0, 40), B = parseNames(document.getElementById("bulk2").value).names.slice(0, 40);
+    if (!A.length && !B.length) return;
+    if (A.length) setG(0, A.length);
+    if (B.length) setG(1, B.length);
+    const gA = st.P.filter(p => !p.g), gB = st.P.filter(p => p.g);
+    A.forEach((x, i) => { if (gA[i]) gA[i].n = x; });
+    B.forEach((x, i) => { if (gB[i]) gB[i].n = x; });
+    document.getElementById("bulk").value = ""; document.getElementById("bulk2").value = "";
+    save(); draw(); return;
+  }
+  const r = parseNames(document.getElementById("bulk").value), L = r.names.slice(0, 40);
+  if (!L.length) return;
+  if (r.title && !st.TT) st.TT = r.title;
+  setN(L.length);
+  L.forEach((s, i) => { if (st.P[i]) st.P[i].n = s; });
+  document.getElementById("bulk").value = "";
+  save(); draw();
+};
+
+arm("rn", "Hapus Semua Nama", () => { st.P.forEach(p => p.n = ""); document.getElementById("bulk").value = ""; save(); draw(); });
+document.getElementById("cfgn").onchange = e => setN(+e.target.value);
+document.getElementById("cfgr").onchange = e => setR(+e.target.value);
+document.getElementById("cfgc").onchange = e => { st.C = Math.max(1, Math.min(10, +e.target.value | 0 || 1)); regen(); };
+
+/* Universal Canvas Export & Share */
+function exportCanvas(canvas, shareMode) {
+  canvas.toBlob(async blob => {
+    if (!blob) return;
+    const filename = (st.TT || "hasil-padel").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+    if (shareMode && navigator.share && navigator.canShare) {
+      const file = new File([blob], filename, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: st.TT || "Hasil Padel" });
+          return;
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }, "image/png");
+}
+
+function buildStandardCanvas(V, top) {
+  const Z = prz(V), W = 1080, P = 48, rr = 64;
+  const M = ["#f5c518", "#c3cfdb", "#ed8936"];
+  const FF = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
+  const PODH = 440;
+  const H = P + 135 + (Z ? 56 : 0) + PODH + 40 + 76 + rr * (V.length + 1) + P;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+
+  const F = (w, z) => { g.font = w + " " + z + "px " + FF; };
+  const rrect = (x, y, w, h, r, f) => {
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, w, h, r);
+    else g.rect(x, y, w, h);
+    g.fillStyle = f; g.fill();
+  };
+  const fit = (t, m) => {
+    if (g.measureText(t).width <= m) return t;
+    while (t.length > 1 && g.measureText(t + "…").width > m) t = t.slice(0, -1);
+    return t + "…";
+  };
+  const wl = t => t.w + "-" + t.lo + "-" + t.t;
+
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#091b2e");
+  bg.addColorStop(1, "#133b66");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  let sd = 11;
+  const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const cf = ["#cbe11e", "#f5c518", "#5be08a", "#7cc4ff", "#ffffff"];
+  for (let i = 0; i < 45; i++) {
+    g.save();
+    g.translate(rnd() * W, rnd() * (P + 130 + PODH));
+    g.rotate(rnd() * 6);
+    g.globalAlpha = 0.35;
+    g.fillStyle = cf[i % cf.length];
+    g.fillRect(-6, -3, 12, 6);
+    g.restore();
+  }
+
+  g.textBaseline = "middle";
+  let y = P;
+  g.textAlign = "center";
+  g.fillStyle = "#ffffff";
+  F("800", 58);
+  g.fillText(fit(st.TT || "Americano Padel", W - 2 * P), W / 2, y + 36);
+
+  F("600", 26);
+  g.fillStyle = "#9fb4c7";
+  const dateStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  g.fillText(`${dateStr} · ${V.length} Pemain · ${st.M == "m" ? "Mexicano" : "Americano"}${st.M == "m" && st.PS == "o" && !st.MX && !st.FP ? " Open" : ""}`, W / 2, y + 96);
+  y += 135;
+
+  if (Z) {
+    F("700", 28);
+    g.fillStyle = "#cbe11e";
+    g.fillText(`Prize Pool: ${Z.n} × ${rp(Z.iu)} = ${rp(Z.pool)}`, W / 2, y + 12);
+    y += 56;
+  }
+
+  const base = y + PODH, cw = 310, gp = 24, x0 = (W - (3 * cw + 2 * gp)) / 2;
+  const bh = [265, 205, 165], dk = ["#a8820c", "#7f8d9c", "#9a5a1e"];
+  g.fillStyle = "rgba(255,255,255,0.16)";
+  g.fillRect(x0 - 14, base, 3 * cw + 2 * gp + 28, 6);
+
+  [[1, 0], [0, 1], [2, 2]].forEach(([k, col]) => {
+    const t = top[k];
+    if (!t) return;
+    const x = x0 + col * (cw + gp), h = bh[k], yt = base - h, cx = x + cw / 2;
+    const gr = g.createLinearGradient(0, yt, 0, base);
+    gr.addColorStop(0, M[k]); gr.addColorStop(1, dk[k]);
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, yt, cw, h, [22, 22, 0, 0]);
+    else g.rect(x, yt, cw, h);
+    g.fillStyle = gr; g.fill();
+
+    g.textAlign = "center";
+    g.fillStyle = "rgba(15,35,56,0.48)";
+    F("800", k == 0 ? 155 : 120);
+    g.fillText(k + 1, cx, yt + h / 2 + 6);
+
+    if (k == 0) {
+      F("400", 64);
+      g.fillStyle = "#fff";
+      g.fillText("👑", cx, yt - 165);
+    }
+    g.fillStyle = "#ffffff";
+    F("800", 36);
+    g.fillText(fit(nm(t.i), cw - 16), cx, yt - 108);
+
+    F("600", 25);
+    g.fillStyle = "#cfe0ee";
+    g.fillText(`${wl(t)} · ${t.pts} poin`, cx, yt - 68);
+
+    if (Z && k < 2) {
+      F("800", 30);
+      g.fillStyle = "#cbe11e";
+      g.fillText(rp(k ? Z.p2 : Z.p1), cx, yt - 30);
+    }
+  });
+
+  y = base + 42;
+  g.textAlign = "left";
+  g.fillStyle = "#ffffff";
+  F("800", 34);
+  g.fillText("Klasemen Lengkap", P, y + 10);
+  y += 56;
+
+  const X = { g: 640, w: 780, d: 890, m: 955, p: W - P - 24 };
+  F("700", 23);
+  g.fillStyle = "#9fb4c7";
+  g.textAlign = "left";
+  g.fillText(st.S == "p" ? "BY POINT" : "BY WIN", P + 22, y + rr / 2);
+  g.textAlign = "right";
+  [["G", X.g], ["W-L-T", X.w], ["DIFF", X.d], ["+M", X.m], ["P", X.p]].forEach(([z, x]) => g.fillText(z, x, y + rr / 2));
+  y += rr;
+
+  V.forEach((t, k) => {
+    const h = rr - 8, cy = y + h / 2;
+    rrect(P, y, W - 2 * P, h, 14, k < 3 ? ["#3e381c", "#2b3d52", "#3e2b1c"][k] : "#15385e");
+    g.textAlign = "center";
+    g.fillStyle = k < 3 ? M[k] : "#9fb4c7";
+    F("800", 27);
+    g.fillText(k + 1, P + 34, cy + 1);
+
+    g.textAlign = "left";
+    g.fillStyle = "#ffffff";
+    F("700", 29);
+    g.fillText(fit(nm(t.i), 430), P + 72, cy);
+
+    g.textAlign = "right";
+    F("600", 27);
+    g.fillStyle = "#ffffff";
+    g.fillText(t.pl, X.g, cy);
+    g.fillText(wl(t), X.w, cy);
+    g.fillStyle = t.d > 0 ? "#5be08a" : t.d < 0 ? "#ff8a8a" : "#ffffff";
+    g.fillText(t.d > 0 ? "+" + t.d : t.d, X.d, cy);
+    g.fillStyle = "#ffffff";
+    g.fillText(t.m, X.m, cy);
+
+    F("800", 30);
+    g.fillStyle = "#cbe11e";
+    g.fillText(t.pts, X.p, cy);
+    y += rr;
+  });
+
+  return c;
+}
+
+function teamRows() {
+  const n = st.P.length, nt = Math.floor(n / 2), L = [], ok = x => x && (x.pl > 0 || x.by > 0);
+  for (let t = 0; t < nt; t++) {
+    const a = LV.find(x => x.i == 2 * t), b = LV.find(x => x.i == 2 * t + 1), q = ok(a) ? a : ok(b) ? b : null;
+    if (!q) continue;
+    L.push({ n: nm(2 * t) + " – " + nm(2 * t + 1), w: q.w, lo: q.lo, t: q.t, d: q.d, pts: q.pts });
+  }
+  const key = x => [x.pts, x.d, x.w];
+  L.sort((x, y) => {
+    const a = key(x), b = key(y);
+    for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return b[i] - a[i];
+    return x.n.localeCompare(y.n);
+  });
+  let r = 0;
+  L.forEach((x, i) => { if (!i || key(x).join() !== key(L[i - 1]).join()) r = i + 1; x.r = r; });
+  return L;
+}
+
+const fpMedal = r => r == 1 ? "🥇" : r == 2 ? "🥈" : r == 3 ? "🥉" : "", fd = d => (d > 0 ? "+" : "") + d;
+function fpTable(L) {
+  return `<table class="fpt"><thead><tr><th>Rank</th><th>Partner</th><th>W-L-T</th><th>Diff</th><th>Poin</th></tr></thead><tbody>${L.map(x => `<tr><td>${fpMedal(x.r)} ${x.r}</td><td>${esc(x.n)}</td><td>${x.w}-${x.lo}-${x.t}</td><td>${fd(x.d)}</td><td>${x.pts}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function buildFPCanvas(L) {
+  const W = 1080, P = 48, rh = 88, H = P + 120 + 80 + rh * L.length + P + 10;
+  const FF = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const F = (w, z) => { g.font = w + " " + z + "px " + FF; };
+  const fit = (t, m) => {
+    if (g.measureText(t).width <= m) return t;
+    while (t.length > 1 && g.measureText(t + "…").width > m) t = t.slice(0, -1);
+    return t + "…";
+  };
+
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#091b2e"); bg.addColorStop(1, "#133b66");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.textBaseline = "middle"; g.textAlign = "left";
+
+  let y = P;
+  g.fillStyle = "#ffffff"; F("800", 48);
+  g.fillText(fit(st.TT || "Hasil Padel", W - 2 * P), P, y + 26);
+  F("600", 26); g.fillStyle = "#9fb4c7";
+  g.fillText(new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + " · " + L.length + " Tim", P, y + 76);
+  y += 120;
+
+  const X = [P + 16, 250, 700, 880, 1000];
+  F("800", 30); g.fillStyle = "#cbe11e";
+  ["Rank", "Partner", "W-L-T", "Diff", "Poin"].forEach((z, i) => g.fillText(z, X[i], y + 40));
+  y += 80;
+
+  L.forEach((x, idx) => {
+    const cy = y + rh / 2, m = fpMedal(x.r);
+    g.fillStyle = idx < 3 ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.04)";
+    g.beginPath();
+    if (g.roundRect) g.roundRect(P, y + 6, W - 2 * P, rh - 12, 14);
+    else g.rect(P, y + 6, W - 2 * P, rh - 12);
+    g.fill();
+
+    F("700", 34); g.fillStyle = "#ffffff";
+    if (m) { g.fillText(m, X[0], cy); g.fillText(String(x.r), X[0] + 56, cy); }
+    else g.fillText(String(x.r), X[0], cy);
+    g.fillText(fit(x.n, X[2] - X[1] - 24), X[1], cy);
+    g.fillText(x.w + "-" + x.lo + "-" + x.t, X[2], cy);
+    g.fillText(fd(x.d), X[3], cy);
+    g.fillStyle = "#cbe11e"; F("800", 36);
+    g.fillText(String(x.pts), X[4], cy);
+    y += rh;
+  });
+  return c;
+}
+
+function res() {
+  const o = document.getElementById("res");
+  stand();
+  const V = LV.filter(t => t.pl > 0 || t.by > 0), top = V.slice(0, 3), TM = st.FP ? teamRows() : null;
+  const P = prz(V);
+  const wl = t => t.w + "-" + t.lo + "-" + t.t;
+
+  const pcol = k => {
+    const t = top[k];
+    if (!t) return "<div></div>";
+    const pz = P && k < 2 ? (k ? P.p2 : P.p1) : 0;
+    return `<div class="pcol">
+      ${k == 0 ? '<div class="pcrown">👑</div>' : ""}
+      <div class="pn">${esc(nm(t.i))}</div>
+      <div class="ps">${wl(t)} · ${t.pts} pts</div>
+      ${pz ? `<div class="pz">${rp(pz)}</div>` : ""}
+      <div class="bar b${k + 1}">${k + 1}</div>
+    </div>`;
+  };
+
+  const canShare = !!(navigator.share && navigator.canShare);
+
+  o.innerHTML = `<div class="rin">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0">🏆 Hasil Sesi</h2>
+      <button class="btn" id="rback">✕ Tutup</button>
+    </div>
+    ${P ? `<div class="pay-pill" style="margin-bottom:10px">Prize Pool: <b>${rp(P.pool)}</b> · Juara 1: <b>${rp(P.p1)}</b> · Juara 2: <b>${rp(P.p2)}</b>${P.pb ? ` · Hiburan: <b>${rp(P.pb)}</b>` : ""}</div>` : ""}
+    ${TM ? fpTable(TM) : `
+      <div class="pod">${pcol(1)}${pcol(0)}${pcol(2)}</div>
+      <h3>Klasemen Lengkap</h3>
+      <div class="lb">
+        <div class="lh"><span>${st.S == "p" ? "BY POINT" : "BY WIN"}</span><span>G</span><span>W-L-T</span><span>DIFF</span><span>+M</span><span>P</span></div>
+        ${V.map((t, k) => `
+          <div class="lr r${k < 3 ? k + 1 : 0}">
+            <div class="lm">
+              <span class="nn"><span class="rk">${k + 1}</span><span class="ln">${esc(nm(t.i))}</span></span>
+              <span class="c">${t.pl}</span>
+              <span class="c">${wl(t)}</span>
+              <span class="c">${t.d > 0 ? "+" + t.d : t.d}</span>
+              <span class="c">${t.m}</span>
+              <span class="c pt">${t.pts}</span>
+            </div>
+          </div>`).join("")}
+      </div>`}
+    <div class="row" style="margin:16px 0">
+      <button class="btn lime" id="rfinish">✅ Tandai Sesi Selesai</button>
+      <button class="btn primary" id="rpng">📥 Unduh PNG</button>
+      ${canShare ? `<button class="btn" id="rshare">📤 Share Gambar</button>` : ""}
+      <button class="btn" id="rback2">Lanjutkan Sesi</button>
+    </div>
+  </div>`;
+
+  o.className = "on";
+  o.scrollTop = 0;
+  document.getElementById("rback").onclick = () => { o.className = ""; };
+  document.getElementById("rback2").onclick = () => { o.className = ""; };
+  document.getElementById("rfinish").onclick = () => {
+    st.done = true;
+    save();
+    o.className = "";
+    setViewMode("list");
+    toast("Sesi selesai. Simpan cadangan lewat tombol Backup Semua Sesi di daftar sesi.");
+  };
+  document.getElementById("rpng").onclick = () => {
+    const canvas = TM ? buildFPCanvas(TM) : buildStandardCanvas(V, top);
+    exportCanvas(canvas, false);
+  };
+  const sh = document.getElementById("rshare");
+  if (sh) sh.onclick = () => {
+    const canvas = TM ? buildFPCanvas(TM) : buildStandardCanvas(V, top);
+    exportCanvas(canvas, true);
+  };
+}
+document.getElementById("en").onclick = res;
+
+/* Keterangan: berapa kali tiap pemain main untuk jumlah ronde sekarang */
+function eqHint() {
+  if (st.FP) return "";
+  const n = st.P.filter(p => !p.out).length, c = Math.min(Math.floor(n / 4), st.C > 0 ? st.C : 99);
+  if (!c || !st.R) return "";
+  const g = (a, b) => (b ? g(b, a % b) : a), step = n / g(n, 4 * c), tot = st.R * 4 * c;
+  if (tot % n === 0) return "Dengan " + st.R + " ronde, setiap pemain main tepat " + tot / n + "×.";
+  const lo = Math.floor(tot / n), lw = Math.floor(st.R / step) * step, up = lw + step;
+  return "Dengan " + st.R + " ronde, pemain main " + lo + "× atau " + (lo + 1) + "× (selisih 1 tidak bisa dihindari). Supaya semua sama, pilih " + (lw >= 1 ? lw + " atau " : "") + up + " ronde.";
+}
+
+/* Sistem Pairing Mexicano: ilustrasi */
+function psSvg(k) {
+  const C = k == "o" ? [[1, 8, 2, 7], [3, 6, 4, 5]] : [[1, 4, 2, 3], [5, 8, 6, 7]];
+  const H = k == "o" ? ["Court 1", "Court 2"] : ["Grup A · Court 1", "Grup B · Court 2"];
+  const alt = "Contoh 8 pemain. " + C.map((m, i) => H[i] + ": #" + m[0] + " dan #" + m[1] + " lawan #" + m[2] + " dan #" + m[3]).join(". ");
+  let g = "";
+  C.forEach((m, i) => {
+    const x = 10 + i * 170;
+    g += `<text class="sv-h" x="${x + 75}" y="14" text-anchor="middle">${H[i]}</text>
+      <rect class="sv-court" x="${x}" y="22" width="150" height="100" rx="8"/>
+      <line class="sv-line" x1="${x}" y1="72" x2="${x + 150}" y2="72"/>
+      <line class="sv-net" x1="${x + 75}" y1="22" x2="${x + 75}" y2="122"/>
+      <circle class="sv-a" cx="${x + 37}" cy="47" r="17"/><text class="sv-ta" x="${x + 37}" y="51" text-anchor="middle">#${m[0]}</text>
+      <circle class="sv-a" cx="${x + 37}" cy="97" r="17"/><text class="sv-ta" x="${x + 37}" y="101" text-anchor="middle">#${m[1]}</text>
+      <circle class="sv-b" cx="${x + 113}" cy="47" r="17"/><text class="sv-tb" x="${x + 113}" y="51" text-anchor="middle">#${m[2]}</text>
+      <circle class="sv-b" cx="${x + 113}" cy="97" r="17"/><text class="sv-tb" x="${x + 113}" y="101" text-anchor="middle">#${m[3]}</text>
+      <text class="sv-c" x="${x + 75}" y="140" text-anchor="middle">#${m[0]} &amp; #${m[1]}  vs  #${m[2]} &amp; #${m[3]}</text>`;
+  });
+  return `<svg viewBox="0 0 340 148" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+const PS_INFO = {
+  c: ["Klasik", "Pemain dibagi per grup 4 orang sesuai klasemen. Pertandingan hanya di dalam grup: #1–#4 main bersama, #5–#8 main bersama, dan seterusnya. Pasangan dalam grup: #1 & #4 lawan #2 & #3. Lawan selalu selevel."],
+  o: ["Open", "Pairing fleksibel berdasarkan klasemen. Peringkat atas dan bawah digabung dalam satu court: court 1 berisi #1, #2 dan dua peringkat terbawah, court 2 berisi #3, #4 dan dua terbawah berikutnya. Pasangan: #1 & #8 lawan #2 & #7. Pemain bisa bertemu lawan dari posisi mana pun."]
+};
+function psCards(sel, attr) {
+  return `<div class="ps-key"><span><i style="background:var(--blue)"></i>Tim kiri</span><span><i style="background:var(--ball)"></i>Tim kanan</span><span>Garis putus-putus = net · contoh 8 pemain</span></div>` +
+    ["c", "o"].map(k => `<button type="button" class="ps-opt${sel == k ? " on" : ""}" ${attr(k)}><b>${PS_INFO[k][0]}${k == "c" ? ' <span class="badge">standar</span>' : ""}</b><small>${PS_INFO[k][1]}</small>${psSvg(k)}</button>`).join("");
+}
+function setPS(v) {
+  st.PS = v == "o" ? "o" : "c";
+  regen();
+  toast("Pairing " + (st.PS == "o" ? "Open" : "Klasik") + " aktif untuk ronde yang belum diisi skor.");
+}
+function psOpen() {
+  const o = document.getElementById("psm");
+  o.innerHTML = `<div class="box"><div class="ps-hd"><h2>Sistem Pairing Mexicano</h2><button type="button" class="icon-btn" data-ps="x" aria-label="Tutup">✕</button></div>
+    <p class="note" style="margin-top:0">Pilih cara Mexicano menyusun lawan tiap ronde. Berlaku untuk ronde yang belum diisi skor; ronde yang sudah dimainkan tidak berubah.</p>` +
+    psCards(st.PS == "o" ? "o" : "c", k => `data-ps="${k}"`) + `</div>`;
+  o.className = "on";
+}
+document.getElementById("psm").onclick = e => {
+  const o = document.getElementById("psm"), b = e.target.closest("[data-ps]");
+  if (e.target === o || (b && b.dataset.ps == "x")) { o.className = ""; return; }
+  if (b) { o.className = ""; setPS(b.dataset.ps); panel(); }
+};
+
+/* Setup Wizard */
+let wiz = null;
+const WZL = { M: "Mode", T: "Partner", P: "Pairing", U: "Pemain", C: "Court", B: "Prize pool", N: "Nama", S: "Ringkasan" };
+function wzSteps(w) { return ["M", "T"].concat(w.M == "m" && w.T == "n" ? ["P"] : [], ["U", "C", "B", "N", "S"]); }
+function wzMax() {
+  const w = wiz;
+  return Math.max(1, w.T == "m" ? Math.min(w.ga >> 1, w.gb >> 1) : w.T == "f" ? (w.n >> 1) >> 1 : w.n >> 2);
+}
+function wzClamp() {
+  const w = wiz, cl = (v, a, b) => Math.max(a, Math.min(b, Math.floor(v) || a));
+  w.n = cl(w.n, 4, 40); w.ga = cl(w.ga, 2, 40); w.gb = cl(w.gb, 2, 40); w.IU = Math.max(0, Math.floor(w.IU) || 0);
+  if (w.C > wzMax()) w.C = 0;
+}
+function wzOpen() {
+  const ref = st || defaultState();
+  wiz = {
+    s: 0,
+    M: ref.M == "m" ? "m" : "a",
+    PS: ref.PS == "o" ? "o" : "c",
+    T: ref.MX ? "m" : ref.FP ? "f" : "n",
+    n: Math.max(4, (ref.P && ref.P.length) || 20),
+    ga: Math.max(2, (ref.P || []).filter(p => !p.g).length || 10),
+    gb: Math.max(2, (ref.P || []).filter(p => p.g).length || 10),
+    C: ref.C || 0,
+    PB: ref.PB ? 1 : 0,
+    IU: ref.IU == null ? 10000 : ref.IU,
+    na: "", nb: ""
+  };
+  document.getElementById("wz").className = "on";
+  document.getElementById("wz").scrollTop = 0;
+  wzr();
+}
+
+function wzr() {
+  const o = document.getElementById("wz"), w = wiz, stp = wzSteps(w), id = stp[w.s], L = stp.map(k => WZL[k]);
+  const op = (a, on, t, d) => `<button class="wo${on ? " on" : ""}" data-a="${a}"><b>${t}</b><small>${d}</small></button>`;
+  const ch = (a, on, t) => `<button class="wc${on ? " on" : ""}" data-a="${a}">${t}</button>`;
+
+  let h = `<div class="rin"><span class="badge" style="margin-bottom:8px">Langkah ${w.s + 1} dari ${L.length} · ${L[w.s]}</span>`;
+  if (id == "M") h += `<h2>Pilih Mode Permainan</h2>` + op("M:a", w.M == "a", "Americano", "Partner dan lawan berganti-ganti secara acak & merata agar bertemu semua pemain.") + op("M:m", w.M == "m", "Mexicano", "Setiap ronde disusun dari klasemen terbaru. Ada pilihan pairing Klasik atau Open (lengkap dengan ilustrasi di langkah berikutnya).");
+  if (id == "T") h += `<h2>Jenis Partner</h2>` + op("T:n", w.T == "n", "Normal", "Partner berganti-ganti dalam satu daftar pemain.") + op("T:m", w.T == "m", "Mix Partner", "Pemain dibagi 2 grup (Grup A & Grup B), tiap tim berisi 1 dari A dan 1 dari B.") + op("T:f", w.T == "f", "Fix Partner", "Pasangan tetap sepanjang sesi (urutan nama 1 & 2, 3 & 4, dst).") + (w.M == "m" ? `<p class="note">Pilihan pairing Klasik atau Open tersedia untuk partner Normal. Mix dan Fix Partner memakai pairing Klasik.</p>` : "");
+  if (id == "P") h += `<h2>Sistem Pairing</h2><p class="note" style="margin-top:0">Pilih cara Mexicano mempertemukan pemain berdasarkan klasemen.</p>` + psCards(w.PS, k => `data-a="PS:${k}"`);
+  if (id == "U") h += `<h2>Jumlah Pemain</h2>` + (w.T == "m" ? `<div class="wf"><label>Grup A<input type="number" inputmode="numeric" min="2" max="40" data-k="ga" value="${w.ga}"></label><label>Grup B<input type="number" inputmode="numeric" min="2" max="40" data-k="gb" value="${w.gb}"></label></div>` : `<div class="wf"><label>Total Pemain<input type="number" inputmode="numeric" min="4" max="40" data-k="n" value="${w.n}"></label></div>`) + (w.T == "f" ? `<p class="note">Fix partner idealnya berjumlah genap. Jika ganjil, satu pemain terakhir tanpa partner akan selalu bye.</p>` : "");
+  if (id == "C") {
+    wzClamp();
+    const mx = wzMax();
+    h += `<h2>Jumlah Court</h2><p class="note" style="margin-top:0">Maksimal ${mx} court sesuai jumlah pemain.</p>` + ch("C:0", !w.C, "Otomatis") + Array.from({ length: mx }, (_, i) => ch("C:" + (i + 1), w.C == i + 1, i + 1)).join("");
+  }
+  if (id == "B") h += `<h2>Prize Pool</h2>` + ch("PB:0", !w.PB, "Tidak") + ch("PB:1", !!w.PB, "Ya") + (w.PB ? `<div class="wf"><label>Buy-in per Orang (Rp)<input type="number" inputmode="numeric" min="0" step="1000" data-k="IU" value="${w.IU}"></label></div>` : "");
+  if (id == "N") {
+    const contoh = `<div style="background:var(--bg-soft);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 12px;font-size:0.8rem;color:var(--mute);line-height:1.45">
+      <div style="font-weight:700;color:var(--ink-2);margin-bottom:4px">Contoh format dari WhatsApp:</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap">Absen sabtu depan CPC 28 november jam 7-9 (americano random partner)
+
+1. Pemain 1
+2. Pemain 2
+3. Pemain 3
+4. Pemain 4
+5. Pemain 5
+6. Pemain 6
+7. Pemain 7
+8. Pemain 8
+9. Pemain 9</pre>
+    </div>`;
+    h += `<h2>Daftar Nama Pemain</h2><p class="note" style="margin-top:0">Bisa langsung copy paste dari WhatsApp. Boleh dikosongkan (otomatis jadi Pemain 1, 2, ...), tempel daftar bernomor (1. Rudi), atau satu per baris.${w.T == "f" ? " Untuk Fix Partner, tulis berurutan per pasangan." : ""}</p>` + (w.T == "m" ? `<b>Grup A</b><textarea data-k="na">${esc(w.na)}</textarea><b>Grup B</b><textarea data-k="nb">${esc(w.nb)}</textarea>` : `<textarea data-k="na">${esc(w.na)}</textarea>`) + contoh;
+  }
+  if (id == "S") {
+    wzClamp();
+    const pa = parseNames(w.na), pb = parseNames(w.nb);
+    const a = pa.names.length, b = pb.names.length, np = w.T == "m" ? Math.max(w.ga, a) + Math.max(w.gb, b) : Math.max(w.n, a);
+    h += `<h2>Ringkasan Sesi</h2><div class="cfg-panel" style="line-height:1.8">
+      ${pa.title ? `<div>Judul Sesi: <b>${esc(pa.title)}</b></div>` : ""}
+      <div>Mode: <b>${w.M == "m" ? "Mexicano" : "Americano"}</b></div>
+      <div>Partner: <b>${w.T == "m" ? "Mix Partner" : w.T == "f" ? "Fix Partner" : "Normal"}</b></div>
+      ${w.M == "m" ? `<div>Pairing: <b>${w.T == "n" && w.PS == "o" ? "Open" : "Klasik"}</b></div>` : ""}
+      <div>Pemain: <b>${np}</b>${w.T == "m" ? ` (Grup A ${Math.max(w.ga, a)}, Grup B ${Math.max(w.gb, b)})` : ""}</div>
+      <div>Court: <b>${w.C ? w.C : "Otomatis"}</b></div>
+      <div>Prize Pool: <b>${w.PB ? `Ya (${rp(w.IU)}/orang)` : "Tidak"}</b></div>
+      <div>Nama Terisi: <b>${a + b}</b></div>
+    </div>
+    <p class="note">Sesi baru akan ditambahkan ke daftar riwayat tanpa menimpa sesi lama.</p>`;
+  }
+  h += `<div class="row" style="margin:16px 0">
+    ${w.s > 0 ? '<button class="btn" data-a="back">‹ Kembali</button>' : ""}
+    ${id == "S" ? '<button class="btn lime" data-a="apply">🚀 Mulai Sesi</button>' : w.s >= 2 ? '<button class="btn primary" data-a="next">Lanjut ›</button>' : ""}
+    <button class="btn" data-a="close">Batal</button>
+  </div></div>`;
+  o.innerHTML = h;
+}
+
+function wzApply() {
+  const w = wiz;
+  wzClamp();
+  const parsedA = parseNames(w.na);
+  const pa = parsedA.names.slice(0, 40), pb = parseNames(w.nb).names.slice(0, 40), P = [];
+  if (w.T == "m") {
+    const na = Math.min(40, Math.max(w.ga, pa.length)), nb = Math.min(40, Math.max(w.gb, pb.length));
+    for (let i = 0; i < na; i++) P.push({ n: pa[i] || "", from: 1, out: false, g: 0 });
+    for (let i = 0; i < nb; i++) P.push({ n: pb[i] || "", from: 1, out: false, g: 1 });
+  } else {
+    const n = Math.min(40, Math.max(w.n, pa.length));
+    for (let i = 0; i < n; i++) P.push({ n: pa[i] || "", from: 1, out: false, g: 0 });
+  }
+  const defaultTitle = `${w.M == "m" ? "Mexicano" : "Americano"} · ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" })}`;
+  const newSess = {
+    id: makeId(),
+    TT: parsedA.title || defaultTitle,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    done: false,
+    P,
+    R: (st && st.R) || 20,
+    T: (st && st.T) || 4,
+    M: w.M,
+    PS: w.M == "m" && w.T == "n" && w.PS == "o" ? "o" : "c",
+    MX: w.T == "m" ? 1 : 0,
+    FP: w.T == "f" ? 1 : 0,
+    C: w.C,
+    PB: w.PB,
+    IU: w.IU,
+    sc: {},
+    paid: {},
+    W: []
+  };
+  st = newSess;
+  sessions.unshift(st);
+  activeId = st.id;
+  cur = 0;
+  gen(0);
+  saveSessions();
+  document.getElementById("wz").className = "";
+  wiz = null;
+  document.querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x.id === "sg-r"));
+  document.querySelectorAll("#bn button").forEach(x => x.classList.toggle("on", x.dataset.s === "r"));
+  setViewMode("session");
+}
+
+document.getElementById("wzb").onclick = wzOpen;
+document.getElementById("wz").onclick = e => {
+  const b = e.target.closest("[data-a]");
+  if (!b || !wiz) return;
+  const a = b.dataset.a, w = wiz;
+  if (a == "close") { document.getElementById("wz").className = ""; wiz = null; return; }
+  if (a == "back") { w.s = Math.max(0, w.s - 1); wzr(); return; }
+  if (a == "next") { wzClamp(); w.s = Math.min(wzSteps(w).length - 1, w.s + 1); wzr(); return; }
+  if (a == "apply") { wzApply(); return; }
+  const [k, v] = a.split(":");
+  if (k == "M") { w.M = v; w.s = 1; }
+  else if (k == "T") { w.T = v; w.s = 2; }
+  else if (k == "PS") { w.PS = v == "o" ? "o" : "c"; w.s = 3; }
+  else if (k == "C") w.C = +v;
+  else if (k == "PB") w.PB = +v;
+  wzr();
+};
+document.getElementById("wz").oninput = e => {
+  const t = e.target, k = t.dataset.k;
+  if (!k || !wiz) return;
+  if (k == "na" || k == "nb") wiz[k] = t.value;
+  else wiz[k] = +t.value || 0;
+};
+
+/* Init */
+const fx = st.P.some(p => p.from > 1);
+if (fx) st.P.forEach(p => p.from = 1);
+if (fx || (st.M == "m" ? st.W.length === 0 : st.W.length !== st.R)) {
+  gen(Math.min(locked(), st.W.length));
+  saveSessions();
+}
+
+document.querySelectorAll("#bn button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x.id == "sg-" + b.dataset.s));
+  document.querySelectorAll("#bn button").forEach(x => x.classList.toggle("on", x === b));
+  window.scrollTo(0, 0);
+});
+
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveSessions(); idbSchedule(true); } });
+window.addEventListener("pagehide", () => { saveSessions(); idbSchedule(true); });
+if (!tryResume()) setViewMode("list");
+(async () => {
+  try { await idbRecover(); } catch (e) {}
+  IDBX.ready = true;
+  if (IDBX.pending) { IDBX.pending = false; idbWrite(); }
+})();
+</script>
+<script>
+/* ===== Sinkronisasi ke server Cloudflare =====
+ * Aktif otomatis hanya kalau /api/health menjawab. Tanpa server (file lokal / hosting biasa)
+ * aplikasi berjalan lokal seperti sebelumnya. */
+(function () {
+  const TK = "padel_admin_token", MK = "padel_sync_v1";
+  const $ = id => document.getElementById(id);
+  const SY = { on: false, admin: false, hooked: false, rev: {}, pushed: {}, pendingDel: [], share: {}, conflicts: {}, pushing: false, again: false, fail: 0, lastPull: 0, viewRev: 0, viewLoaded: false, autoCur: 0, msg: "" };
+  let token = null, pushT = null, retryT = null;
+  const origSave = saveSessions, origDel = deleteSession;
+
+  async function api(method, path, body, ms) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 12000);
+    const h = {};
+    if (token) h.Authorization = "Bearer " + token;
+    if (body !== undefined) h["Content-Type"] = "application/json";
+    try {
+      const r = await fetch("/api" + path, { method, headers: h, cache: "no-store", signal: ctl.signal, body: body !== undefined ? JSON.stringify(body) : undefined });
+      let j = null; try { j = await r.json(); } catch (e) {}
+      return { status: r.status, ok: r.ok, j };
+    } finally { clearTimeout(t); }
+  }
+  const bootDone = () => document.documentElement.classList.remove("sync-boot");
+  setTimeout(bootDone, 7000);
+
+  function chip(state) {
+    const T = { ok: "☁️ Tersimpan", saving: "☁️ Menyimpan…", offline: "⚠️ Offline", conflict: "⚠️ Bentrok", view: "👁 Mode lihat", viewoff: "👁 Offline" };
+    const b = $("sync-chip");
+    const vis = SY.on && (SY.admin || RO);
+    b.style.display = vis ? "inline-flex" : "none";
+    $("sync-row").style.display = vis ? "flex" : "none";
+    b.dataset.s = state; b.textContent = T[state] || state;
+  }
+  function renderWarn() {
+    const w = $("sy-warn"), ids = Object.keys(SY.conflicts);
+    if (ids.length) {
+      const s = sessions.find(x => x.id === ids[0]);
+      w.innerHTML = `<b>Bentrok data.</b> Sesi “${esc(s ? s.TT : ids[0])}” juga diubah dari perangkat lain. Pilih versi yang dipakai:<br><button type="button" class="btn sm" data-sy="srv">Pakai versi server</button> <button type="button" class="btn sm" data-sy="mine">Timpa dengan versi saya</button>`;
+      w.style.display = "block"; chip("conflict"); return;
+    }
+    if (SY.msg) { w.innerHTML = SY.msg; w.style.display = "block"; return; }
+    w.style.display = "none";
+  }
+  function saveMeta() { try { localStorage.setItem(MK, JSON.stringify({ rev: SY.rev, pushed: SY.pushed, pendingDel: SY.pendingDel, share: SY.share })); } catch (e) {} }
+  function loadMeta() { try { const m = JSON.parse(localStorage.getItem(MK) || "null"); if (m) { SY.rev = m.rev || {}; SY.pushed = m.pushed || {}; SY.pendingDel = m.pendingDel || []; SY.share = m.share || {}; } } catch (e) {} }
+  const dirty = s => s.updatedAt !== SY.pushed[s.id];
+  const pristine = s => !s.done && !Object.keys(s.sc || {}).length && !Object.keys(s.paid || {}).length && !s.PB && !s.CL && !s.CB && JSON.stringify((s.P || []).map(p => p.n)) === JSON.stringify(NAMES);
+
+  function fixActive() {
+    if (sessions.includes(st)) return;
+    if (!sessions.length) sessions = [defaultState("Americano Padel")];
+    st = sessions[0]; activeId = st.id; cur = 0;
+    if (viewMode !== "list") setViewMode("list");
+  }
+  function rerender() {
+    if (viewMode === "list") { header(); renderSessionList(); }
+    else { cur = Math.max(0, Math.min(cur, st.W.length - 1)); draw(); }
+  }
+  function removeLocal(id) {
+    const i = sessions.findIndex(s => s.id === id);
+    if (i >= 0) sessions.splice(i, 1);
+    delete SY.rev[id]; delete SY.pushed[id]; delete SY.conflicts[id];
+    fixActive(); origSave(); rerender();
+  }
+
+  /* ---------- admin: tarik dari server ---------- */
+  async function pull() {
+    const r = await api("GET", "/sessions");
+    if (r.status === 401) { logout(); return false; }
+    if (!r.ok || !r.j || !Array.isArray(r.j.sessions)) throw new Error("pull");
+    const srv = r.j.sessions, del = new Set(r.j.deleted || []), onServer = new Set(srv.map(x => x.id));
+    let changed = false;
+    if (srv.length) {  // sesi contoh otomatis (belum disentuh) dibuang kalau server sudah punya data
+      const n = sessions.length;
+      sessions = sessions.filter(s => !(pristine(s) && !onServer.has(s.id) && SY.rev[s.id] === undefined));
+      if (sessions.length !== n) changed = true;
+    }
+    for (const sv of srv) {
+      SY.share[sv.id] = sv.share;
+      const i = sessions.findIndex(s => s.id === sv.id);
+      if (i < 0) {
+        if (SY.pendingDel.includes(sv.id)) continue;
+        sessions.push(sv.data); SY.rev[sv.id] = sv.rev; SY.pushed[sv.id] = sv.data.updatedAt; changed = true; continue;
+      }
+      if (SY.rev[sv.id] === sv.rev) continue;
+      const loc = sessions[i];
+      if (!dirty(loc)) {
+        sessions[i] = sv.data; if (st === loc) st = sv.data;
+        SY.rev[sv.id] = sv.rev; SY.pushed[sv.id] = sv.data.updatedAt; changed = true;
+      } else SY.conflicts[sv.id] = { rev: sv.rev, data: sv.data };
+    }
+    for (const id of del) {
+      const i = sessions.findIndex(s => s.id === id);
+      if (i >= 0) { sessions.splice(i, 1); changed = true; }
+      delete SY.rev[id]; delete SY.pushed[id]; delete SY.conflicts[id];
+      SY.pendingDel = SY.pendingDel.filter(x => x !== id);
+    }
+    for (const s of sessions) if (!onServer.has(s.id) && !del.has(s.id) && SY.rev[s.id]) { SY.rev[s.id] = 0; delete SY.pushed[s.id]; }  // server kehilangan data: kirim ulang
+    if (changed) { sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); fixActive(); origSave(); rerender(); }
+    SY.lastPull = Date.now(); saveMeta(); renderWarn();
+    return true;
+  }
+
+  /* ---------- admin: kirim ke server ---------- */
+  function schedulePush() { chip("saving"); clearTimeout(pushT); pushT = setTimeout(push, 700); }
+  function scheduleRetry() { clearTimeout(retryT); retryT = setTimeout(refresh, Math.min(60000, 4000 * Math.pow(2, Math.min(SY.fail, 4)))); }
+  async function push() {
+    if (!SY.admin) return;
+    if (SY.pushing) { SY.again = true; return; }
+    SY.pushing = true;
+    try {
+      chip("saving");
+      for (const id of SY.pendingDel.slice()) {
+        const r = await api("DELETE", "/session/" + encodeURIComponent(id));
+        if (r.status === 401) { logout(); return; }
+        if (!r.ok) throw new Error("del");
+        SY.pendingDel = SY.pendingDel.filter(x => x !== id); delete SY.rev[id]; delete SY.pushed[id]; delete SY.conflicts[id];
+      }
+      for (const s of sessions.slice()) {
+        if (SY.conflicts[s.id] || !dirty(s) || (pristine(s) && SY.rev[s.id] === undefined)) continue;
+        const sent = s.updatedAt;
+        const r = await api("PUT", "/session/" + encodeURIComponent(s.id), { data: s, baseRev: SY.rev[s.id] || 0 });
+        if (r.status === 401) { logout(); return; }
+        if (r.status === 200 && r.j) { SY.rev[s.id] = r.j.rev; SY.pushed[s.id] = sent; SY.share[s.id] = r.j.share; }
+        else if (r.status === 409 && r.j) { SY.conflicts[s.id] = { rev: r.j.rev, data: r.j.data }; SY.share[s.id] = r.j.share; }
+        else if (r.status === 410) removeLocal(s.id);
+        else if (r.status === 413 || r.status === 400) { SY.pushed[s.id] = sent; toast("Sesi “" + (s.TT || "") + "” ditolak server (terlalu besar atau tidak valid)."); }
+        else throw new Error("put " + r.status);
+      }
+      SY.fail = 0; saveMeta(); renderWarn();
+      chip(Object.keys(SY.conflicts).length ? "conflict" : "ok");
+    } catch (e) { SY.fail++; chip("offline"); scheduleRetry(); }
+    finally { SY.pushing = false; if (SY.again) { SY.again = false; schedulePush(); } }
+  }
+  async function refresh() {
+    if (!SY.admin || SY.pushing) return;
+    try { chip("saving"); if ((await pull()) === false) return; await push(); }
+    catch (e) { SY.fail++; chip("offline"); scheduleRetry(); }
+  }
+  function hook() {
+    if (SY.hooked) return; SY.hooked = true;
+    saveSessions = function () { origSave(); if (SY.admin) schedulePush(); };
+    deleteSession = function (id) { if (!SY.pendingDel.includes(id)) SY.pendingDel.push(id); saveMeta(); origDel(id); };
+  }
+  async function adminStart() {
+    SY.admin = true; SY.on = true; loadMeta(); hook(); bootDone(); chip("saving");
+    try { await pull(); await push(); } catch (e) { SY.fail++; chip("offline"); scheduleRetry(); }
+  }
+
+  /* ---------- login / kunci ---------- */
+  function showLock(msg) {
+    $("lock-h").textContent = "Masuk Admin";
+    $("lock-p").textContent = "Masukkan PIN untuk mengelola sesi mabar. Pemain cukup membuka link lihat yang dibagikan admin.";
+    $("lock-pin").style.display = ""; $("lock-go").textContent = "Masuk"; $("lock-go").onclick = doLogin;
+    $("lock-err").textContent = msg || ""; $("lock").className = "on"; chip("ok"); bootDone();
+    setTimeout(() => { try { $("lock-pin").focus(); } catch (e) {} }, 60);
+  }
+  function bootError(msg) {
+    $("lock-h").textContent = "Tidak bisa dibuka"; $("lock-p").textContent = msg;
+    $("lock-pin").style.display = "none"; $("lock-err").textContent = "";
+    $("lock-go").textContent = "Muat ulang"; $("lock-go").onclick = () => location.reload();
+    $("lock").className = "on"; bootDone();
+  }
+  async function doLogin() {
+    const pin = $("lock-pin").value;
+    if (!pin) return;
+    $("lock-go").disabled = true; $("lock-err").textContent = "";
+    try {
+      const r = await api("POST", "/login", { pin });
+      if (r.ok && r.j && r.j.token) {
+        token = r.j.token; try { localStorage.setItem(TK, token); } catch (e) {}
+        $("lock").className = ""; $("lock-pin").value = "";
+        await adminStart();
+      } else $("lock-err").textContent = r.status === 429 ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." : "PIN salah.";
+    } catch (e) { $("lock-err").textContent = "Tidak bisa terhubung ke server."; }
+    $("lock-go").disabled = false;
+  }
+  $("lock-pin").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+  function logout() {
+    token = null; try { localStorage.removeItem(TK); } catch (e) {}
+    SY.admin = false; clearTimeout(pushT); clearTimeout(retryT);
+    showLock();
+  }
+
+  /* ---------- konflik ---------- */
+  $("sy-warn").onclick = e => {
+    const b = e.target.closest("[data-sy]"); if (!b) return;
+    const id = Object.keys(SY.conflicts)[0]; if (!id) return;
+    const c = SY.conflicts[id];
+    if (b.dataset.sy === "srv") {
+      const i = sessions.findIndex(s => s.id === id);
+      if (i >= 0) { const was = st === sessions[i]; sessions[i] = c.data; if (was) st = c.data; }
+      SY.rev[id] = c.rev; SY.pushed[id] = c.data.updatedAt; delete SY.conflicts[id];
+      origSave(); saveMeta(); rerender(); renderWarn(); chip("ok");
+    } else {
+      SY.rev[id] = c.rev; delete SY.conflicts[id]; renderWarn(); schedulePush();
+    }
+  };
+
+  /* ---------- menu & link bagikan ---------- */
+  async function shareLink() {
+    const code = SY.share[st.id];
+    if (!code) { toast("Sesi belum tersimpan ke server. Coba lagi sebentar."); return; }
+    const url = location.origin + location.pathname + "?v=" + code, title = (st.TT || "Sesi Padel").trim();
+    $("sym").className = "";
+    try { if (navigator.share) { await navigator.share({ title, text: "Klasemen & jadwal: " + title, url }); return; } }
+    catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); toast("Link lihat disalin. Kirim ke pemain."); }
+    catch (e) { prompt("Salin link ini:", url); }
+  }
+  function menu() {
+    const o = $("sym"), s = viewMode === "session" ? st : null, sh = s && SY.share[s.id];
+    const stat = SY.fail ? "Belum tersambung. Perubahan aman di HP ini dan dikirim otomatis saat online." : "Tersambung. Semua perubahan disimpan ke server otomatis.";
+    o.innerHTML = `<div class="box"><div class="ps-hd"><h2>☁️ Sinkronisasi</h2><button type="button" class="icon-btn" data-sy="x" aria-label="Tutup">✕</button></div>
+      <p class="note" style="margin-top:0">${stat}</p>
+      <div class="sy-actions">
+        <button type="button" class="btn" data-sy="sync">🔄 Sinkron sekarang</button>
+        ${s ? `<button type="button" class="btn lime" data-sy="share" ${sh ? "" : "disabled"}>🔗 Bagikan link lihat untuk pemain</button>
+        <button type="button" class="btn" data-sy="reshare" ${sh ? "" : "disabled"}>♻️ Buat link baru (link lama mati)</button>` : `<p class="note">Buka sebuah sesi untuk membagikan link lihat ke pemain.</p>`}
+        <button type="button" class="btn danger" data-sy="out">🚪 Keluar admin di perangkat ini</button>
+      </div></div>`;
+    o.className = "on";
+  }
+  $("sym").onclick = async e => {
+    const o = $("sym"), b = e.target.closest("[data-sy]");
+    if (e.target === o || (b && b.dataset.sy === "x")) { o.className = ""; return; }
+    if (!b) return;
+    const a = b.dataset.sy;
+    if (a === "sync") { o.className = ""; await refresh(); toast("Sinkron selesai."); }
+    else if (a === "share") shareLink();
+    else if (a === "reshare") {
+      if (!confirm("Link lama akan berhenti berfungsi. Lanjutkan?")) return;
+      try {
+        const r = await api("POST", "/session/" + encodeURIComponent(st.id) + "/share");
+        if (r.ok && r.j) { SY.share[st.id] = r.j.share; saveMeta(); toast("Link baru dibuat."); shareLink(); } else toast("Gagal membuat link baru.");
+      } catch (err) { toast("Tidak bisa terhubung ke server."); }
+    } else if (a === "out") { if (confirm("Keluar dari mode admin di perangkat ini?")) { o.className = ""; logout(); } }
+  };
+  $("sync-chip").onclick = () => { if (SY.admin) menu(); else if (RO) { toast("Mode lihat: skor diperbarui otomatis."); poll(); } };
+
+  /* ---------- mode lihat (pemain) ---------- */
+  function autoRound() { const i = st.W.findIndex((_, r) => !rdone(r)); return i < 0 ? Math.max(0, st.W.length - 1) : i; }
+  function applyView(j, first) {
+    const d = j.data; d.sc = d.sc || {}; d.paid = d.paid || {};
+    const follow = first || cur === SY.autoCur;
+    sessions = [d]; activeId = d.id; st = d; SY.viewRev = j.rev; SY.autoCur = autoRound();
+    cur = follow ? SY.autoCur : Math.max(0, Math.min(cur, st.W.length - 1));
+    if (first) {
+      document.querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x.id === "sg-r"));
+      document.querySelectorAll("#bn button").forEach(x => x.classList.toggle("on", x.dataset.s === "r"));
+      setViewMode("session");
+    } else draw();
+    chip("view");
+  }
+  async function startViewer() {
+    let r;
+    try { r = await api("GET", "/view/" + VIEW_CODE + "?rev=0"); }
+    catch (e) { bootError("Tidak bisa terhubung ke server. Periksa sinyal lalu muat ulang."); return; }
+    if (!r.ok || !r.j || !r.j.data) { bootError(r.status === 404 ? "Link tidak valid atau sudah dinonaktifkan oleh admin." : "Sesi gagal dimuat."); return; }
+    SY.viewLoaded = true; applyView(r.j, true); bootDone();
+  }
+  async function poll() {
+    if (!RO || !SY.viewLoaded) return;
+    try {
+      const r = await api("GET", "/view/" + VIEW_CODE + "?rev=" + SY.viewRev, undefined, 8000);
+      if (r.status === 404) { SY.viewLoaded = false; bootError("Link ini sudah dinonaktifkan oleh admin, atau sesinya dihapus."); return; }
+      if (!r.ok || !r.j) throw new Error("poll");
+      if (r.j.data) applyView(r.j, false);
+      chip("view");
+    } catch (e) { chip("viewoff"); }
+  }
+
+  /* ---------- pemicu otomatis ---------- */
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (SY.admin && Date.now() - SY.lastPull > 15000) refresh();
+    if (RO) poll();
+  });
+  window.addEventListener("online", () => { if (SY.admin) refresh(); if (RO) poll(); });
+  setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    if (RO) poll();
+    else if (SY.admin && Date.now() - SY.lastPull > 40000) refresh();
+  }, 12000);
+
+  /* ---------- mulai ---------- */
+  async function init() {
+    if (!/^https?:$/.test(location.protocol)) { bootDone(); if (RO) bootError("Link lihat hanya bisa dibuka lewat alamat website, bukan dari file."); return; }
+    let h = null;
+    try { h = await api("GET", "/health", undefined, 6000); } catch (e) {}
+    try { token = localStorage.getItem(TK); } catch (e) { token = null; }
+    if (!h || !h.j || typeof h.j.ok !== "boolean") {            // tidak ada server / sedang offline
+      if (RO) { bootError("Tidak bisa terhubung ke server. Periksa sinyal lalu muat ulang."); return; }
+      if (token) { SY.on = true; await adminStart(); return; }   // perangkat admin yang offline: kerja lokal, kirim nanti
+      bootDone(); return;                                        // mode lokal biasa
+    }
+    if (h.j.ok !== true) {                                       // server ada tapi belum dikonfigurasi
+      if (RO) { bootError("Server belum siap: " + (h.j.reason || "")); return; }
+      SY.msg = "<b>Server belum siap.</b> " + esc(h.j.reason || "") + ". Aplikasi berjalan dalam mode lokal (data hanya di HP ini)."; renderWarn(); bootDone(); return;
+    }
+    SY.on = true;
+    if (RO) { await startViewer(); return; }
+    if (token) {
+      try { const me = await api("GET", "/me"); if (me.status === 401) { token = null; try { localStorage.removeItem(TK); } catch (e) {} } } catch (e) {}
+    }
+    if (!token) { showLock(); return; }
+    await adminStart();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
